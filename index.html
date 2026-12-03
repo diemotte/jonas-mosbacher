@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jonas Mosbacher</title>
-<meta name="description" content="Jonas Mosbacher – Malerei und Zeichnung. Werke, Ausstellungen, Vita.">
+<meta name="description" content="Jonas Mosbacher (*1996, Lörrach) – Malerei und Zeichnung. Lebt und arbeitet in Halle (Saale). Werke, Ausstellungen, Vita.">
 <style>
 @font-face{font-family:"EB Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"EB Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/eb-garamond-latin-500-normal.woff2) format("woff2")}
@@ -80,6 +80,7 @@ html[lang=de] .en,html[lang=en] .de{display:none}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(64px,9vw,140px)}
 .hero h1{font:400 clamp(46px,7.4vw,104px)/.95 var(--serif);letter-spacing:-.025em;margin:0;animation:rise 1.4s .1s var(--ease) both}
 .hero .role{font:italic 400 clamp(20px,2vw,26px)/1.3 var(--serif);color:var(--mute);margin:14px 0 0;animation:rise 1.4s .25s var(--ease) both}
+.hero .bio{margin:10px 0 0;color:var(--mute);font-size:14px;animation:rise 1.4s .35s var(--ease) both}
 .now{margin-top:clamp(28px,5vw,64px);border-top:1px solid var(--line);animation:rise 1.4s .45s var(--ease) both}
 .now>div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .now dt{color:var(--mute);font-size:13px;padding-top:3px}
@@ -98,10 +99,11 @@ html[lang=de] .en,html[lang=en] .de{display:none}
   <div>
     <h1>Jonas<br>Mosbacher</h1>
     <p class="role"><span class="de">Malerei und Zeichnung</span><span class="en">Painting and drawing</span></p>
+    <p class="bio"><span class="de">*1996 in Lörrach · lebt und arbeitet in Halle (Saale)</span><span class="en">b. 1996 in Lörrach, Germany · lives and works in Halle (Saale)</span></p>
     <dl class="now">
-      <div><dt><span class="de">Aktuell</span><span class="en">Current</span></dt><dd><div class="t">Anyway,</div><div class="p">p.s.center [<span class="de">Ort</span><span class="en">city</span>], 13.11.–12.12.2026</div></dd></div>
+      <div><dt><span class="de">Aktuell</span><span class="en">Current</span></dt><dd><div class="t">Anyway,</div><div class="p">PS CENTER, Seoul · <span class="de">mit Ian Ha · bis 11.12.2026</span><span class="en">with Ian Ha · until 11 Dec 2026</span></div></dd></div>
+      <div><dt>2025</dt><dd><div class="t">Über den Dächern hängt das blaue Tuch</div><div class="p">Galerie Kleindienst, Leipzig · <span class="de">mit Simon Adam Peter</span><span class="en">with Simon Adam Peter</span></div></dd></div>
       <div><dt>2025</dt><dd><div class="t">Friends With Benefits</div><div class="p">Ruttkowski;68, <span class="de">Köln</span><span class="en">Cologne</span></div></dd></div>
-      <div><dt>2025</dt><dd><div class="t">Ex Oriente Lux</div><div class="p">Xylon Museum, Schwetzingen</div></dd></div>
     </dl>
   </div>
   <figure class="hfig" id="hero" data-i="0">
@@ -156,7 +158,7 @@ html.js .rv.in button:hover img{transform:scale(1.03)}
 <section id="ausstellungen" class="wrap band">
   <div class="sec-h"><h2><span class="de">Ausstellungen</span><span class="en">Exhibitions</span></h2><span><span class="de">Auswahl</span><span class="en">Selected</span></span></div>
   <ul class="ex" id="exlist"></ul>
-  <p class="note" style="margin-top:18px"><span class="de">Zusammengestellt aus Jonas' Instagram und öffentlichen Ankündigungen; Einzel- und Gruppenausstellungen trennt Jonas noch.</span><span class="en">Compiled from Jonas' Instagram and public announcements; solo and group shows to be separated by Jonas.</span></p>
+  <p class="note" style="margin-top:18px"><span class="de">Weitere Ausstellungsbeteiligungen u. a. beim Südwestdeutschen Kunstpreis in Esslingen, im Frans Masereel Centrum (Belgien), in der Weserburg Bremen und im Konservatorium Athen.</span><span class="en">Further exhibitions include the Südwestdeutscher Kunstpreis in Esslingen, Frans Masereel Centrum (Belgium), Weserburg Bremen and the Athens Conservatoire.</span></p>
 </section>
 
 <style>
@@ -172,15 +174,13 @@ html.js .rv.in button:hover img{transform:scale(1.03)}
 <section id="vita" class="wrap band">
   <div class="sec-h"><h2><span class="de">Vita</span><span class="en">Biography</span></h2></div>
   <div class="vita">
-    <p class="about"><span class="de">[Ein, zwei Sätze von Jonas über seine Malerei, in seinen Worten.]</span><span class="en">[One or two sentences by Jonas on his painting, in his own words.]</span></p>
+    <p class="about"><span class="de">Jonas Mosbacher malt dort, wo Gastlichkeit, Ritual und Alltag sich berühren. Seine Zeit als Butler und seine katholische Prägung führen ihn zu gedeckten Tafeln, Heiligenbildern und kleinen Gesten des Dienens, gemalt in altmeisterlicher Technik, zwischen Ernst und Ironie.</span><span class="en">Jonas Mosbacher paints where hospitality, ritual and everyday life meet. His years as a butler and his Catholic upbringing lead him to laid tables, devotional images and small gestures of service, painted in an old-master technique, between earnestness and irony.</span></p>
     <dl class="cv">
-      <div><dt><span class="de">Geboren</span><span class="en">Born</span></dt><dd>[<span class="de">Jahr, Ort</span><span class="en">year, place</span>]</dd></div>
-      <div><dt><span class="de">Lebt und arbeitet</span><span class="en">Lives and works</span></dt><dd>[<span class="de">Ort</span><span class="en">city</span>]</dd></div>
-      <div><dt><span class="de">Studium</span><span class="en">Education</span></dt><dd><span class="de">Burg Giebichenstein Kunsthochschule Halle, Diplom 2024</span><span class="en">Burg Giebichenstein University of Art and Design Halle, Diploma 2024</span> [<span class="de">Klasse, bitte prüfen</span><span class="en">class, to be checked</span>]</dd></div>
-      <div><dt><span class="de">Preise und Stipendien</span><span class="en">Awards and grants</span></dt><dd>[<span class="de">falls vorhanden</span><span class="en">if any</span>]</dd></div>
-      <div><dt><span class="de">Sammlungen</span><span class="en">Collections</span></dt><dd>[<span class="de">falls vorhanden</span><span class="en">if any</span>]</dd></div>
-      <div><dt><span class="de">Auftragsarbeiten</span><span class="en">Commissions</span></dt><dd><span class="de">Coverart für „Schwanenteich“ (2025); Beschriftung der Archivkartons der Literaturzeitschrift „Die Motte“ in roter Sütterlin (2026/27)</span><span class="en">Cover art for “Schwanenteich” (2025); red Sütterlin lettering of the archive boxes for the literary magazine “Die Motte” (2026/27)</span></dd></div>
-      <div><dt><span class="de">Vita als PDF</span><span class="en">CV as PDF</span></dt><dd>[<span class="de">folgt</span><span class="en">to follow</span>]</dd></div>
+      <div><dt><span class="de">Geboren</span><span class="en">Born</span></dt><dd><span class="de">1996 in Lörrach</span><span class="en">1996 in Lörrach, Germany</span></dd></div>
+      <div><dt><span class="de">Lebt und arbeitet</span><span class="en">Lives and works</span></dt><dd>Halle (Saale)</dd></div>
+      <div><dt><span class="de">Studium</span><span class="en">Education</span></dt><dd><span class="de">Freie Kunst, Klasse Grafik (Paul McDevitt), Burg Giebichenstein Kunsthochschule Halle, Diplom 2024</span><span class="en">Fine Art, Printmaking class (Paul McDevitt), Burg Giebichenstein University of Art and Design Halle, Diploma 2024</span></dd></div>
+      <div><dt><span class="de">Gaststudium</span><span class="en">Guest student</span></dt><dd><span class="de">Städelschule, Frankfurt am Main, 2019</span><span class="en">Städelschule, Frankfurt am Main, 2019</span></dd></div>
+      <div><dt><span class="de">Auftragsarbeiten</span><span class="en">Commissions</span></dt><dd><span class="de">Coverart für „Schwanenteich“ (2025); Beschriftung der Archivkartons der Literaturzeitschrift „Die Motte“ in roter Sütterlin (2026)</span><span class="en">Cover art for “Schwanenteich” (2025); red Sütterlin lettering of the archive boxes for the literary magazine “Die Motte” (2026)</span></dd></div>
     </dl>
   </div>
 </section>
@@ -198,8 +198,7 @@ footer{margin-top:clamp(96px,13vw,200px);border-top:1px solid var(--line);paddin
   <div class="ct">
     <p class="big"><span class="de">Für Anfragen zu verfügbaren Arbeiten, Ausstellungen und Aufträgen.</span><span class="en">For enquiries about available works, exhibitions and commissions.</span></p>
     <dl>
-      <dt>E-Mail</dt><dd>[<span class="de">Adresse</span><span class="en">address</span>]</dd>
-      <dt><span class="de">Vertretung</span><span class="en">Representation</span></dt><dd>[<span class="de">Galerie, falls vorhanden</span><span class="en">gallery, if any</span>]</dd>
+      <dt>E-Mail</dt><dd>[<span class="de">folgt</span><span class="en">to follow</span>]</dd>
       <dt>Instagram</dt><dd><a href="https://www.instagram.com/jonasmosbacher/">@jonasmosbacher</a></dd>
     </dl>
   </div>
@@ -267,15 +266,24 @@ const works=[
 /* Rhythmus im 12er-Raster: Spalten und Versatz je Arbeit (ab 760 px) */
 const lay=[["2 / span 5","0"],["8 / span 4","20vh"],["1 / span 4","0"],["7 / span 5","10vh"],["3 / span 8","0"],["1 / span 5","0"],["8 / span 4","18vh"],["2 / span 4","0"],["7 / span 5","12vh"],["1 / span 5","0"],["8 / span 4","16vh"]];
 const shows=[
-  {y:"2026",t:"Anyway,",n:L("mit Ian Lloyd Ha [prüfen]","with Ian Lloyd Ha [to be checked]"),p:L("p.s.center [Ort], 13.11.–12.12.2026","p.s.center [city], 13 Nov – 12 Dec 2026")},
-  {y:"2026",t:L("[Titel]","[Title]"),n:L("Gruppenausstellung","group exhibition"),p:L("R100 Projectspace, Berlin, ab 29.5.2026","R100 Projectspace, Berlin, from 29 May 2026")},
-  {y:"2025",t:"Friends With Benefits",n:L("Gruppenausstellung, auf Einladung von Oskar Rink","group exhibition, invited by Oskar Rink"),p:L("Ruttkowski;68, Köln, 12.10.–20.12.2025","Ruttkowski;68, Cologne, 12 Oct – 20 Dec 2025")},
+  {y:"2026",t:"Anyway,",n:L("Duo mit Ian Ha","two-person show with Ian Ha"),p:L("PS CENTER, Seoul, 13.11.–11.12.2026","PS CENTER, Seoul, 13 Nov – 11 Dec 2026")},
+  {y:"2026",t:L("Gruppenausstellung","Group exhibition"),n:"",p:L("R100 Projectspace, Berlin, ab 29.5.2026","R100 Projectspace, Berlin, from 29 May 2026")},
+  {y:"2025",t:"Über den Dächern hängt das blaue Tuch",n:L("Duo mit Simon Adam Peter","two-person show with Simon Adam Peter"),p:L("Galerie Kleindienst, Westside, Leipzig, 29.11.–20.12.2025","Galerie Kleindienst, Westside, Leipzig, 29 Nov – 20 Dec 2025")},
+  {y:"2025",t:"Friends With Benefits",n:L("Gruppenausstellung auf Einladung von Oskar Rink","group show, invited by Oskar Rink"),p:L("Ruttkowski;68, Köln, 11.10.–20.12.2025","Ruttkowski;68, Cologne, 11 Oct – 20 Dec 2025")},
+  {y:"2025",t:"Miracle Pending",n:L("mit Séverine Henriette Meier","with Séverine Henriette Meier"),p:L("G10, 5.9.–10.10.2025","G10, 5 Sep – 10 Oct 2025")},
+  {y:"2025",t:"Dear Future",n:L("Alumni der Burg Giebichenstein","alumni of Burg Giebichenstein"),p:L("Spinnerei, Leipzig, ab 13.9.2025","Spinnerei, Leipzig, from 13 Sep 2025")},
+  {y:"2025",t:"Someone is in my House",n:L("Gruppenausstellung","group exhibition"),p:L("Galerie Lætitia Gorsy, Leipzig, 12.7.–30.8.2025","Galerie Lætitia Gorsy, Leipzig, 12 Jul – 30 Aug 2025")},
+  {y:"2025",t:"hellwach / wide awake",n:L("Diplome der Kunst","art diplomas"),p:L("Burg Galerie im Volkspark, Halle (Saale), 6.–23.2.2025","Burg Galerie im Volkspark, Halle (Saale), 6–23 Feb 2025")},
   {y:"2025",t:"Ex Oriente Lux",n:L("Gruppenausstellung","group exhibition"),p:L("Xylon Museum, Schwetzingen, 15.2.–30.3.2025","Xylon Museum, Schwetzingen, 15 Feb – 30 Mar 2025")},
   {y:"2025",t:"Rausch der Künste",n:L("11 Papierarbeiten","11 works on paper"),p:L("ehem. Möbelhaus Koesler, Lörrach, 1.2.–1.3.2025","former Möbelhaus Koesler, Lörrach, 1 Feb – 1 Mar 2025")},
-  {y:"2024",t:"Felt Cute Might Delete Later",n:"",p:L("Spinnerei, Halle 18, Leipzig, 7.–28.12.2024","Spinnerei, Hall 18, Leipzig, 7–28 Dec 2024")},
-  {y:"2024",t:L("[Titel]","[Title]"),n:L("mit Nina Hach und Michelle Sorin","with Nina Hach and Michelle Sorin"),p:L("Halle (Saale), ab 22.11.2024","Halle (Saale), from 22 Nov 2024")},
-  {y:"2024",t:"Früher war mehr Schatten",n:L("Diplomausstellung","diploma exhibition"),p:L("Kunstraum Halle, 19.–22.6.2024","Kunstraum Halle, 19–22 June 2024")},
-  {y:"2023",t:L("[Titel]","[Title]"),n:"",p:L("Burg Galerie im Volkspark, Halle (Saale), 11.10.–12.11.2023","Burg Galerie im Volkspark, Halle (Saale), 11 Oct – 12 Nov 2023")}
+  {y:"2024",t:"Felt Cute Might Delete Later",n:L("Gruppenausstellung","group exhibition"),p:L("Galerie Lætitia Gorsy, Spinnerei, Leipzig, 7.–28.12.2024","Galerie Lætitia Gorsy, Spinnerei, Leipzig, 7–28 Dec 2024")},
+  {y:"2024",t:"Feast or Fischstäbchen",n:L("mit Nina Hach und Michelle Sorin","with Nina Hach and Michelle Sorin"),p:L("Kunstraum Halle, 22.–24.11.2024","Kunstraum Halle, 22–24 Nov 2024")},
+  {y:"2024",t:"Früher war mehr Schatten",n:L("Diplomausstellung, Einzelausstellung","diploma exhibition, solo"),p:L("Kunstraum Halle, 19.–22.6.2024","Kunstraum Halle, 19–22 Jun 2024")},
+  {y:"2024",t:"Galerie KA32",n:"",p:"Berlin"},
+  {y:"2023",t:"Burg Galerie im Volkspark",n:"",p:L("Halle (Saale), 11.10.–12.11.2023","Halle (Saale), 11 Oct – 12 Nov 2023")},
+  {y:"2023",t:"Accademia di Belle Arti",n:"",p:"Palermo"},
+  {y:"2021",t:"Planet Hunger",n:L("kuratiert von Hilka Dirks","curated by Hilka Dirks"),p:L("McLaughlin Galerie, Berlin","McLaughlin Gallery, Berlin")},
+  {y:"2020",t:"3LandGallery",n:"",p:"Lörrach"}
 ];
 let lang="de";
 try{const s=localStorage.getItem("jm-lang");if(s==="de"||s==="en")lang=s}catch(e){}
