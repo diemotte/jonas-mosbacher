@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jonas Mosbacher</title>
+<meta name="description" content="Jonas Mosbacher – Malerei und Zeichnung. Werke, Ausstellungen, Vita.">
+<style>
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/eb-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2")}
+
+/* VOICE  souverän und leise wie die Seite einer guten Galerie; die Bilder tragen, der Text dient
+   IDEA   ein Galeriekatalog: Tafeln in wechselnder Größe, Bildangaben wie auf dem Museumsschild, Titel kursiv
+   PICTURE die Gemälde selbst; oben ein großes Hauptwerk, darunter eine rhythmische Werkfolge
+   COLOUR Galeriewand-Weiß, fast schwarze Tinte, Grau für Angaben, tiefes Rot nur für Fokus und Hover
+   TYPE   EB Garamond (Name, Titel, kursiv wie im Katalog) + Hanken Grotesk (Angaben, Navigation)
+   LAYOUT Laptop: Name und Ausstellungen links, Hauptwerk rechts; Werke versetzt im 12er-Raster; Telefon: eine Spalte */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0e0d);--ink:light-dark(#151311,#ede8e0);--mute:light-dark(#77716a,#9b958c);--line:light-dark(#e8e4de,#2a2724);--acc:light-dark(#9b1c12,#e0563f);--ease:cubic-bezier(.16,.84,.24,1);--serif:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+.serif{font-family:var(--serif)}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .6s var(--ease),color .3s}
+a:hover{background-size:100% 1px}
+:focus-visible{outline:1.5px solid var(--acc);outline-offset:4px}
+html[lang=de] .en,html[lang=en] .de{display:none}
+.note{color:var(--mute);font-size:13px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes unveil{from{clip-path:inset(0 0 100% 0);transform:scale(1.06)}to{clip-path:inset(0);transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{font-size:12px;color:var(--mute);text-align:center;padding:7px 20px;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .7s var(--ease)}
+.top.hide{transform:translateY(-100%)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 28px;min-height:64px}
+.mark{font:400 21px/1 var(--serif);letter-spacing:.005em;background:none}
+.bar nav{display:none;gap:30px}
+.bar nav a{font-size:14px;padding:10px 0}
+.lang{font:inherit;font-size:13px;color:var(--mute);background:none;border:0;min-height:44px;padding:0 0 0 6px;cursor:pointer;letter-spacing:.02em}
+.lang b{font-weight:500;color:var(--ink)}
+.lang:hover{color:var(--acc)}
+.mnav{display:flex;gap:22px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.mnav a{font-size:14px;flex:none;padding:6px 0}
+@media(min-width:860px){.bar{grid-template-columns:auto minmax(0,1fr) auto}.bar nav{display:flex;justify-self:end}.mnav{display:none}}
+</style>
+<div class="draft"><span class="de">Vorläufige Fassung. Abbildungen und Angaben werden noch ergänzt.</span><span class="en">Preliminary version. Images and details are being completed.</span></div>
+<div class="top" id="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="mark" href="#">Jonas Mosbacher</a>
+      <nav aria-label="Bereiche">
+        <a href="#werke"><span class="de">Werke</span><span class="en">Works</span></a>
+        <a href="#ausstellungen"><span class="de">Ausstellungen</span><span class="en">Exhibitions</span></a>
+        <a href="#vita"><span class="de">Vita</span><span class="en">Biography</span></a>
+        <a href="#kontakt"><span class="de">Anfragen</span><span class="en">Enquiries</span></a>
+      </nav>
+      <button class="lang" type="button" id="lang" aria-label="Sprache wechseln / switch language"><span class="de"><b>DE</b>&nbsp;&nbsp;EN</span><span class="en">DE&nbsp;&nbsp;<b>EN</b></span></button>
+    </div>
+    <div class="mnav">
+      <a href="#werke"><span class="de">Werke</span><span class="en">Works</span></a>
+      <a href="#ausstellungen"><span class="de">Ausstellungen</span><span class="en">Exhibitions</span></a>
+      <a href="#vita"><span class="de">Vita</span><span class="en">Biography</span></a>
+      <a href="#kontakt"><span class="de">Anfragen</span><span class="en">Enquiries</span></a>
+    </div>
+  </div>
+</div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(64px,9vw,140px)}
+.hero h1{font:400 clamp(46px,7.4vw,104px)/.95 var(--serif);letter-spacing:-.025em;margin:0;animation:rise 1.4s .1s var(--ease) both}
+.hero .role{font:italic 400 clamp(20px,2vw,26px)/1.3 var(--serif);color:var(--mute);margin:14px 0 0;animation:rise 1.4s .25s var(--ease) both}
+.now{margin-top:clamp(28px,5vw,64px);border-top:1px solid var(--line);animation:rise 1.4s .45s var(--ease) both}
+.now>div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.now dt{color:var(--mute);font-size:13px;padding-top:3px}
+.now dd{margin:0}
+.now .t{font:italic 400 20px/1.25 var(--serif)}
+.now .p{color:var(--mute);font-size:14px}
+.hfig{margin:0;cursor:zoom-in}
+.hfig .frame{overflow:hidden;animation:unveil 1.8s .2s var(--ease) both}
+.hfig img{width:100%;transition:transform 1.6s var(--ease)}
+.hfig:hover img{transform:scale(1.025)}
+.hfig figcaption{margin-top:14px;font-size:13px;color:var(--mute);animation:fade 1.2s 1s both}
+.hfig figcaption i{font:italic 400 17px var(--serif);color:var(--ink)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,110px);align-items:end}.hfig{max-width:620px;justify-self:end;width:100%}}
+</style>
+<header class="wrap hero">
+  <div>
+    <h1>Jonas<br>Mosbacher</h1>
+    <p class="role"><span class="de">Malerei und Zeichnung</span><span class="en">Painting and drawing</span></p>
+    <dl class="now">
+      <div><dt><span class="de">Aktuell</span><span class="en">Current</span></dt><dd><div class="t">Anyway,</div><div class="p">p.s.center [<span class="de">Ort</span><span class="en">city</span>], 13.11.–12.12.2026</div></dd></div>
+      <div><dt>2025</dt><dd><div class="t">Friends With Benefits</div><div class="p">Ruttkowski;68, <span class="de">Köln</span><span class="en">Cologne</span></div></dd></div>
+      <div><dt>2025</dt><dd><div class="t">Ex Oriente Lux</div><div class="p">Xylon Museum, Schwetzingen</div></dd></div>
+    </dl>
+  </div>
+  <figure class="hfig" id="hero" data-i="0">
+    <div class="frame"><img src="img/n5-mich-duerstet.webp" width="1002" height="1196" alt="Jonas Mosbacher, N°5: mich dürstet., 2025" fetchpriority="high"></div>
+    <figcaption><i>N°5: mich dürstet.</i>, 2025 · <span class="de">Öl auf Holz</span><span class="en">Oil on wood</span>, 25 × 19 cm</figcaption>
+  </figure>
+</header>
+
+<style>
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-bottom:clamp(36px,6vw,88px)}
+.sec-h h2{font:400 clamp(30px,3.4vw,44px)/1.05 var(--serif);letter-spacing:-.015em;margin:0}
+.sec-h>span{color:var(--mute);font-size:13px}
+.works{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(56px,8vw,72px)}
+.w{margin:0}
+.w button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;color:inherit;text-align:left}
+.w .frame{overflow:hidden;background:color-mix(in srgb,var(--ink) 4%,var(--bg))}
+.w img{width:100%;transition:transform 1.6s var(--ease),opacity .9s}
+.w button:hover img{transform:scale(1.03)}
+.w figcaption{margin-top:14px;display:grid;gap:2px}
+.w .t{font:italic 400 18px/1.3 var(--serif)}
+.w .m{color:var(--mute);font-size:13px}
+@media(min-width:760px){
+  .works{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);row-gap:clamp(80px,11vw,170px);align-items:start}
+  .w{grid-column:var(--c);margin-top:var(--o,0)}
+}
+html.js .rv{opacity:0;transform:translateY(40px);transition:opacity 1.3s var(--ease),transform 1.5s var(--ease)}
+html.js .rv .frame{clip-path:inset(8% 0 0 0);transition:clip-path 1.5s var(--ease)}
+html.js .rv img{transform:scale(1.08)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .rv.in .frame{clip-path:inset(0)}
+html.js .rv.in img{transform:none}
+html.js .rv.in button:hover img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){html.js .rv,html.js .rv .frame,html.js .rv img{opacity:1;transform:none;clip-path:none}}
+</style>
+<main id="werke" class="wrap">
+  <div class="sec-h"><h2><span class="de">Werke</span><span class="en">Works</span></h2><span id="wcount"></span></div>
+  <div class="works" id="works"></div>
+  <p class="note" style="margin-top:clamp(56px,8vw,120px)"><span class="de">Titel, Jahre, Maße und Techniken wie von Jonas auf Instagram angegeben. „Detail“ heißt: Die Abbildung zeigt einen Ausschnitt des Bildes.</span><span class="en">Titles, years, dimensions and media as given by Jonas on Instagram. “Detail” means the image shows a section of the work.</span></p>
+</main>
+
+<style>
+.band{padding-top:clamp(96px,13vw,200px)}
+.ex{list-style:none;margin:0;padding:0}
+.ex li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ex li:first-child{border-top:1px solid var(--line)}
+.ex .y{color:var(--mute);font-size:13px;padding-top:4px;font-variant-numeric:tabular-nums}
+.ex .ti{font:italic 400 21px/1.25 var(--serif)}
+.ex .ti small{font:400 13px var(--sans);color:var(--mute);margin-left:6px;font-style:normal}
+.ex .pl{color:var(--mute);grid-column:2;font-size:14px}
+@media(min-width:860px){.ex li{grid-template-columns:5em minmax(0,1.2fr) minmax(0,1fr);align-items:baseline}.ex .pl{grid-column:auto}}
+</style>
+<section id="ausstellungen" class="wrap band">
+  <div class="sec-h"><h2><span class="de">Ausstellungen</span><span class="en">Exhibitions</span></h2><span><span class="de">Auswahl</span><span class="en">Selected</span></span></div>
+  <ul class="ex" id="exlist"></ul>
+  <p class="note" style="margin-top:18px"><span class="de">Zusammengestellt aus Jonas' Instagram und öffentlichen Ankündigungen; Einzel- und Gruppenausstellungen trennt Jonas noch.</span><span class="en">Compiled from Jonas' Instagram and public announcements; solo and group shows to be separated by Jonas.</span></p>
+</section>
+
+<style>
+.vita{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.vita .about{font:400 clamp(21px,2.1vw,27px)/1.4 var(--serif);margin:0;max-width:34ch}
+.cv{margin:0}
+.cv>div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cv>div:first-child{border-top:1px solid var(--line)}
+.cv dt{color:var(--mute);font-size:13px}.cv dd{margin:0}
+@media(min-width:760px){.cv div{grid-template-columns:minmax(0,12em) minmax(0,1fr)}}
+@media(min-width:1000px){.vita{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,110px)}}
+</style>
+<section id="vita" class="wrap band">
+  <div class="sec-h"><h2><span class="de">Vita</span><span class="en">Biography</span></h2></div>
+  <div class="vita">
+    <p class="about"><span class="de">[Ein, zwei Sätze von Jonas über seine Malerei, in seinen Worten.]</span><span class="en">[One or two sentences by Jonas on his painting, in his own words.]</span></p>
+    <dl class="cv">
+      <div><dt><span class="de">Geboren</span><span class="en">Born</span></dt><dd>[<span class="de">Jahr, Ort</span><span class="en">year, place</span>]</dd></div>
+      <div><dt><span class="de">Lebt und arbeitet</span><span class="en">Lives and works</span></dt><dd>[<span class="de">Ort</span><span class="en">city</span>]</dd></div>
+      <div><dt><span class="de">Studium</span><span class="en">Education</span></dt><dd><span class="de">Burg Giebichenstein Kunsthochschule Halle, Diplom 2024</span><span class="en">Burg Giebichenstein University of Art and Design Halle, Diploma 2024</span> [<span class="de">Klasse, bitte prüfen</span><span class="en">class, to be checked</span>]</dd></div>
+      <div><dt><span class="de">Preise und Stipendien</span><span class="en">Awards and grants</span></dt><dd>[<span class="de">falls vorhanden</span><span class="en">if any</span>]</dd></div>
+      <div><dt><span class="de">Sammlungen</span><span class="en">Collections</span></dt><dd>[<span class="de">falls vorhanden</span><span class="en">if any</span>]</dd></div>
+      <div><dt><span class="de">Auftragsarbeiten</span><span class="en">Commissions</span></dt><dd><span class="de">Coverart für „Schwanenteich“ (2025); Beschriftung der Archivkartons der Literaturzeitschrift „Die Motte“ in roter Sütterlin (2026/27)</span><span class="en">Cover art for “Schwanenteich” (2025); red Sütterlin lettering of the archive boxes for the literary magazine “Die Motte” (2026/27)</span></dd></div>
+      <div><dt><span class="de">Vita als PDF</span><span class="en">CV as PDF</span></dt><dd>[<span class="de">folgt</span><span class="en">to follow</span>]</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.ct .big{font:400 clamp(28px,3.6vw,48px)/1.12 var(--serif);letter-spacing:-.015em;margin:0;max-width:18ch}
+.ct dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;align-content:end}
+.ct dt{color:var(--mute);font-size:13px;padding-top:2px}.ct dd{margin:0}
+@media(min-width:900px){.ct{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:end}}
+footer{margin-top:clamp(96px,13vw,200px);border-top:1px solid var(--line);padding:22px 0 max(36px,env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--mute);font-size:13px}
+</style>
+<section id="kontakt" class="wrap band">
+  <div class="sec-h"><h2><span class="de">Anfragen</span><span class="en">Enquiries</span></h2></div>
+  <div class="ct">
+    <p class="big"><span class="de">Für Anfragen zu verfügbaren Arbeiten, Ausstellungen und Aufträgen.</span><span class="en">For enquiries about available works, exhibitions and commissions.</span></p>
+    <dl>
+      <dt>E-Mail</dt><dd>[<span class="de">Adresse</span><span class="en">address</span>]</dd>
+      <dt><span class="de">Vertretung</span><span class="en">Representation</span></dt><dd>[<span class="de">Galerie, falls vorhanden</span><span class="en">gallery, if any</span>]</dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/jonasmosbacher/">@jonasmosbacher</a></dd>
+    </dl>
+  </div>
+  <footer>
+    <span>© 2026 Jonas Mosbacher</span>
+    <span><span class="de">Impressum</span><span class="en">Imprint</span> · <span class="de">Datenschutz</span><span class="en">Privacy</span> [<span class="de">folgt</span><span class="en">to follow</span>]</span>
+  </footer>
+</section>
+
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:transparent;color:var(--ink);overflow:hidden}
+dialog::backdrop{background:transparent}
+.veil{position:fixed;inset:0;background:var(--bg)}
+.lb{position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(8px,env(safe-area-inset-top,0px)) max(5vw,20px) max(16px,env(safe-area-inset-bottom,0px))}
+.lbar{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.lbar span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.lb button{font:inherit;font-size:14px;color:inherit;background:none;border:0;min-height:44px;min-width:44px;padding:0 4px;cursor:pointer}
+.lb button:hover{color:var(--acc)}
+.stage{display:grid;place-items:center;min-height:0;position:relative}
+.stage img{max-height:calc(100svh - 250px);max-width:100%;width:auto;height:auto;transform-origin:0 0;will-change:transform}
+@media(min-width:760px){.stage img{max-height:calc(100svh - 200px)}}
+.lcap{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 32px;padding-top:18px;align-items:end}
+.lcap .t{font:italic 400 clamp(19px,1.8vw,24px)/1.25 var(--serif);margin:0}
+.lcap .m{color:var(--mute);font-size:13px;margin:4px 0 0}
+.lact{display:flex;gap:18px;align-items:center;justify-content:space-between}
+.ask{border-bottom:1px solid currentColor!important;padding:0!important;min-height:32px!important}
+.arrows{display:flex;gap:4px}
+.arrows button{font-size:20px}
+@media(min-width:760px){.lcap{grid-template-columns:minmax(0,1fr) auto}.lact{justify-content:flex-end;gap:28px}}
+</style>
+<dialog id="dlg" aria-labelledby="ltitle">
+  <div class="veil" id="veil"></div>
+  <div class="lb">
+    <div class="lbar ui"><span id="lcount"></span><button type="button" id="lclose"><span class="de">Schließen</span><span class="en">Close</span></button></div>
+    <div class="stage" id="stage"><img id="limg" alt=""></div>
+    <div class="lcap ui">
+      <div><p class="t" id="ltitle"></p><p class="m" id="lmeta"></p></div>
+      <div class="lact">
+        <button type="button" class="ask" id="lask"><span class="de">Anfrage zu dieser Arbeit</span><span class="en">Enquire about this work</span></button>
+        <div class="arrows"><button type="button" id="lprev" aria-label="Vorige / previous">←</button><button type="button" id="lnext" aria-label="Nächste / next">→</button></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+const root=document.documentElement;root.classList.add("js");
+const L=(de,en)=>({de,en});
+const OW=L("Öl auf Holz","Oil on wood");
+const works=[
+  {f:"n5-mich-duerstet",w:1002,h:1196,t:"N°5: mich dürstet.",y:"2025",m:OW,s:"25 × 19 cm"},
+  {f:"gurrr-gurrr",w:620,h:921,t:"Gurrr gurrr, tubù tubù, Tanti baci",y:"2026",m:L("Öl auf Holz und Gesso","Oil on wood and gesso"),s:L("ca. 28 × 16 cm","approx. 28 × 16 cm")},
+  {f:"tauben",w:772,h:1030,t:"Tauben (Icona dello Spirito Santo)",y:"2026",m:L("[Technik]","[medium]"),s:L("[Maße]","[dimensions]")},
+  {f:"maria-magdalena",w:600,h:1188,t:"Maria Magdalena in Frankreich",y:"2026",m:L("Öl auf Papier, Rahmen mit Inschrift","Oil on paper, inscribed frame"),s:"37 × 14 cm"},
+  {f:"madonna-der-zwei-lungen",w:1026,h:1170,t:"Unsere Heilige Jungfrau der zwei Lungen (La nostra Santa Madonna dei Due Polmoni)",y:"2026",m:L("Zeichnung","Drawing"),s:L("[Maße]","[dimensions]")},
+  {f:"noli-timere",w:883,h:543,t:"NOLI TIMERE NUNTIO TIBI BONUM QUOD MAGNUM GAUDIUM AFERET OMNI POPULO OPTIMA PRODUCTA OPTIMO PRETIO.",y:"2025",m:L("Öl auf Leinwand / Öl auf Holz, Rahmen mit Inschrift","Oil on canvas / oil on wood, inscribed frame"),s:L("[Maße]","[dimensions]")},
+  {f:"exilportrait",w:974,h:1219,t:"Exilportrait",y:"2025",m:OW,s:"30 × 42 cm"},
+  {f:"n7-il-conto",w:610,h:1181,t:"N°7, il conto / die Rechnung.",y:"2024",m:OW,s:"42 × 159 cm",d:1},
+  {f:"n1-aperitiv",w:974,h:1219,t:"№1 – Aperitiv / Die Pyramide.",y:"2024",m:L("Öl und Graphit auf Holz","Oil and graphite on wood"),s:"32 × 66 cm",d:1},
+  {f:"der-rausschmeisser",w:974,h:1219,t:"Der Rausschmeißer. / Closing Time.",y:"2024",m:OW,s:"34 × 80 cm",d:1},
+  {f:"nonna-fa-la-pasta",w:974,h:1214,t:"Nonna fa la pasta",y:"2024",m:L("Perlen und Öl auf Pappe und Holz","Beads and oil on cardboard and wood"),s:"32,5 × 18 cm",d:1},
+  {f:"allergisch-gegen-campari",w:974,h:1219,t:"Allergisch gegen Campari (Selbstportrait)",y:"2023",m:OW,s:"21 × 13,5 cm",d:1}
+];
+/* Rhythmus im 12er-Raster: Spalten und Versatz je Arbeit (ab 760 px) */
+const lay=[["2 / span 5","0"],["8 / span 4","20vh"],["1 / span 4","0"],["7 / span 5","10vh"],["3 / span 8","0"],["1 / span 5","0"],["8 / span 4","18vh"],["2 / span 4","0"],["7 / span 5","12vh"],["1 / span 5","0"],["8 / span 4","16vh"]];
+const shows=[
+  {y:"2026",t:"Anyway,",n:L("mit Ian Lloyd Ha [prüfen]","with Ian Lloyd Ha [to be checked]"),p:L("p.s.center [Ort], 13.11.–12.12.2026","p.s.center [city], 13 Nov – 12 Dec 2026")},
+  {y:"2026",t:L("[Titel]","[Title]"),n:L("Gruppenausstellung","group exhibition"),p:L("R100 Projectspace, Berlin, ab 29.5.2026","R100 Projectspace, Berlin, from 29 May 2026")},
+  {y:"2025",t:"Friends With Benefits",n:L("Gruppenausstellung, auf Einladung von Oskar Rink","group exhibition, invited by Oskar Rink"),p:L("Ruttkowski;68, Köln, 12.10.–20.12.2025","Ruttkowski;68, Cologne, 12 Oct – 20 Dec 2025")},
+  {y:"2025",t:"Ex Oriente Lux",n:L("Gruppenausstellung","group exhibition"),p:L("Xylon Museum, Schwetzingen, 15.2.–30.3.2025","Xylon Museum, Schwetzingen, 15 Feb – 30 Mar 2025")},
+  {y:"2025",t:"Rausch der Künste",n:L("11 Papierarbeiten","11 works on paper"),p:L("ehem. Möbelhaus Koesler, Lörrach, 1.2.–1.3.2025","former Möbelhaus Koesler, Lörrach, 1 Feb – 1 Mar 2025")},
+  {y:"2024",t:"Felt Cute Might Delete Later",n:"",p:L("Spinnerei, Halle 18, Leipzig, 7.–28.12.2024","Spinnerei, Hall 18, Leipzig, 7–28 Dec 2024")},
+  {y:"2024",t:L("[Titel]","[Title]"),n:L("mit Nina Hach und Michelle Sorin","with Nina Hach and Michelle Sorin"),p:L("Halle (Saale), ab 22.11.2024","Halle (Saale), from 22 Nov 2024")},
+  {y:"2024",t:"Früher war mehr Schatten",n:L("Diplomausstellung","diploma exhibition"),p:L("Kunstraum Halle, 19.–22.6.2024","Kunstraum Halle, 19–22 June 2024")},
+  {y:"2023",t:L("[Titel]","[Title]"),n:"",p:L("Burg Galerie im Volkspark, Halle (Saale), 11.10.–12.11.2023","Burg Galerie im Volkspark, Halle (Saale), 11 Oct – 12 Nov 2023")}
+];
+let lang="de";
+try{const s=localStorage.getItem("jm-lang");if(s==="de"||s==="en")lang=s}catch(e){}
+const tx=v=>v==null?"":typeof v==="string"?v:v[lang];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const meta=w=>[tx(w.y),tx(w.m),tx(w.s)].filter(Boolean).join(" · ")+(w.d?(lang==="de"?" · Detail":" · detail"):"");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let io=null;
+const render=()=>{
+  root.lang=lang;
+  document.getElementById("wcount").textContent=works.length+(lang==="de"?" Arbeiten":" works");
+  document.getElementById("works").innerHTML=works.map((w,i)=>i===0?"":`
+    <figure class="w rv" style="--c:${lay[(i-1)%lay.length][0]};--o:${lay[(i-1)%lay.length][1]}">
+      <button type="button" data-i="${i}" aria-label="${esc(w.t)}">
+        <div class="frame"><img src="img/${w.f}.webp" width="${w.w}" height="${w.h}" alt="Jonas Mosbacher, ${esc(w.t)}" loading="${i<4?"eager":"lazy"}" decoding="async"></div>
+      </button>
+      <figcaption><span class="t">${esc(w.t)}</span><span class="m">${esc(meta(w))}</span></figcaption>
+    </figure>`).join("");
+  document.getElementById("exlist").innerHTML=shows.map(s=>`<li><span class="y">${esc(s.y)}</span><span class="ti">${esc(tx(s.t))}${tx(s.n)?`<small>${esc(tx(s.n))}</small>`:""}</span><span class="pl">${esc(tx(s.p))}</span></li>`).join("");
+  const items=document.querySelectorAll(".rv");
+  if(reduce||!("IntersectionObserver" in window)){items.forEach(el=>el.classList.add("in"));return}
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  items.forEach(el=>io.observe(el));
+};
+render();
+
+/* Kopfzeile: beim Runterscrollen ausblenden, beim Hochscrollen zeigen */
+const top=document.getElementById("top");let lastY=scrollY;
+addEventListener("scroll",()=>{const y=scrollY;top.classList.toggle("hide",y>lastY&&y>240);lastY=y},{passive:true});
+
+document.getElementById("lang").addEventListener("click",()=>{
+  lang=lang==="de"?"en":"de";try{localStorage.setItem("jm-lang",lang)}catch(e){}
+  render();if(dlg.open)fill(cur);
+});
+
+/* Großansicht: das Bild gleitet aus dem Raster in die Bühne und zurück */
+const dlg=document.getElementById("dlg"),veil=document.getElementById("veil"),limg=document.getElementById("limg");
+const E="cubic-bezier(.16,.84,.24,1)";
+let cur=0,busy=false,src=null;
+const thumb=i=>i===0?document.querySelector("#hero img"):document.querySelector(`.w button[data-i="${i}"] img`);
+const fill=i=>{
+  cur=(i+works.length)%works.length;const w=works[cur];
+  limg.src=`img/${w.f}.webp`;limg.width=w.w;limg.height=w.h;limg.alt="Jonas Mosbacher, "+w.t;
+  document.getElementById("ltitle").textContent=w.t;
+  document.getElementById("lmeta").textContent=meta(w)+(lang==="de"?" · Foto: [Fotograf*in]":" · Photo: [photographer]");
+  document.getElementById("lcount").textContent=`${cur+1} / ${works.length}`;
+};
+const flip=(from,to,rev)=>{
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
+  if(!a.width||!b.width)return Promise.resolve();
+  const t=`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`;
+  const k=rev?[{transform:"none"},{transform:t}]:[{transform:t},{transform:"none"}];
+  return to.animate(k,{duration:rev?650:900,easing:E,fill:"both"}).finished;
+};
+const uis=()=>dlg.querySelectorAll(".ui");
+const open=async(i,el)=>{
+  if(busy)return;busy=true;src=el;fill(i);
+  root.style.overflow="hidden";
+  dlg.showModal?dlg.showModal():dlg.setAttribute("open","");
+  try{await limg.decode()}catch(e){}
+  const th=thumb(cur);
+  if(!reduce&&th){
+    veil.animate([{opacity:0},{opacity:1}],{duration:500,easing:"ease-out",fill:"both"});
+    uis().forEach(u=>u.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:700,delay:350,easing:E,fill:"both"}));
+    th.style.visibility="hidden";
+    await flip(th,limg,false);
+    th.style.visibility="";
+  }
+  document.getElementById("lclose").focus({preventScroll:true});busy=false;
+};
+const close=async()=>{
+  if(busy)return;busy=true;
+  const th=thumb(cur);
+  if(!reduce&&th){
+    th.scrollIntoView({block:"center",behavior:"instant"});
+    uis().forEach(u=>u.animate([{opacity:1},{opacity:0}],{duration:250,fill:"both"}));
+    veil.animate([{opacity:1},{opacity:0}],{duration:600,delay:100,easing:"ease-in-out",fill:"both"});
+    th.style.visibility="hidden";
+    await flip(th,limg,true);
+    th.style.visibility="";
+  }
+  limg.getAnimations().forEach(a=>a.cancel());
+  dlg.close();busy=false;
+};
+dlg.addEventListener("close",()=>{root.style.overflow="";limg.getAnimations().forEach(a=>a.cancel());veil.getAnimations().forEach(a=>a.cancel());uis().forEach(u=>u.getAnimations().forEach(a=>a.cancel()));busy=false});
+dlg.addEventListener("cancel",e=>{e.preventDefault();close()});
+const step=async d=>{
+  if(busy)return;busy=true;
+  if(!reduce)await limg.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateX(${-d*24}px)`}],{duration:260,easing:"ease-in"}).finished;
+  fill(cur+d);try{await limg.decode()}catch(e){}
+  if(!reduce)await limg.animate([{opacity:0,transform:`translateX(${d*24}px)`},{opacity:1,transform:"none"}],{duration:520,easing:E}).finished;
+  busy=false;
+};
+document.getElementById("works").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)open(+b.dataset.i,b)});
+document.getElementById("hero").addEventListener("click",e=>open(0,e.currentTarget));
+document.getElementById("lclose").addEventListener("click",close);
+document.getElementById("lprev").addEventListener("click",()=>step(-1));
+document.getElementById("lnext").addEventListener("click",()=>step(1));
+document.getElementById("lask").addEventListener("click",async()=>{await close();document.getElementById("kontakt").scrollIntoView({behavior:reduce?"auto":"smooth"})});
+dlg.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+let tx0=null;
+dlg.addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});
+dlg.addEventListener("touchend",e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)step(dx<0?1:-1);tx0=null});
+}
+</script>
+</body>
+</html>
