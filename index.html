@@ -38,7 +38,7 @@ img{display:block;max-width:100%;height:auto}
 .serif{font-family:var(--serif)}
 .wrap{max-width:1360px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
 a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .6s var(--ease),color .3s}
-a:hover{background-size:100% 1px}
+a:hover{background-size:100% 1px;color:var(--acc)}
 :focus-visible{outline:1.5px solid var(--acc);outline-offset:4px}
 html[lang=de] .en,html[lang=en] .de{display:none}
 .note{color:var(--mute);font-size:13px}
@@ -311,6 +311,7 @@ dialog::backdrop{background:transparent}
 .arrows{display:flex;gap:4px}
 .arrows button{font-size:20px}
 @media(min-width:760px){.lcap{grid-template-columns:minmax(0,1fr) auto}.lact{justify-content:flex-end;gap:28px}}
+.w .t,.hfig figcaption i{transition:color .45s ease}@media(hover:hover){.w button:hover+figcaption .t,.hfig:hover figcaption i{color:var(--acc)}}.w button:focus-visible+figcaption .t{color:var(--acc)}@media(prefers-reduced-motion:reduce){.w .t,.hfig figcaption i{transition:none}}
 </style>
 <dialog id="dlg" aria-labelledby="ltitle">
   <div class="veil" id="veil"></div>
@@ -334,18 +335,18 @@ const L=(de,en)=>({de,en});
 const OW=L("Öl auf Holz","Oil on wood");
 const works=[
   {f:"n5-mich-duerstet",w:1002,h:1196,t:"N°5: mich dürstet.",y:"2025",m:OW,s:"25 × 19 cm"},
-  {f:"gurrr-gurrr",w:620,h:921,t:"Gurrr gurrr, tubù tubù, Tanti baci",y:"2026",m:L("Öl auf Holz und Gesso","Oil on wood and gesso"),s:L("ca. 28 × 16 cm","approx. 28 × 16 cm")},
-  {f:"tauben",w:772,h:1030,t:"Tauben (Icona dello Spirito Santo)",y:"2026",m:null,s:null},
-  {f:"maria-magdalena",w:600,h:1188,t:"Maria Magdalena in Frankreich",y:"2026",m:L("Öl auf Papier, Rahmen mit Inschrift","Oil on paper, inscribed frame"),s:"37 × 14 cm"},
-  {f:"madonna-der-zwei-lungen",w:1026,h:1170,t:"Unsere Heilige Jungfrau der zwei Lungen (La nostra Santa Madonna dei Due Polmoni)",y:"2026",m:L("Zeichnung","Drawing"),s:null},
-  {f:"noli-timere",w:883,h:543,t:"NOLI TIMERE NUNTIO TIBI BONUM QUOD MAGNUM GAUDIUM AFERET OMNI POPULO OPTIMA PRODUCTA OPTIMO PRETIO.",y:"2025",m:L("Öl auf Leinwand / Öl auf Holz, Rahmen mit Inschrift","Oil on canvas / oil on wood, inscribed frame"),s:null},
-  {f:"exilportrait",w:974,h:1219,t:"Exilportrait",y:"2025",m:OW,s:"30 × 42 cm"},
-  {f:"n7-il-conto",w:610,h:1181,t:"N°7, il conto / die Rechnung.",y:"2024",m:OW,s:"42 × 159 cm",d:1},
-  {f:"n1-aperitiv",w:974,h:1219,t:"№1 – Aperitiv / Die Pyramide.",y:"2024",m:L("Öl und Graphit auf Holz","Oil and graphite on wood"),s:"32 × 66 cm",d:1},
-  {f:"ich-tot",w:815,h:1037,t:"Ich (tot)",y:"2024",m:OW,s:"35 × 100 cm",d:1},
-  {f:"der-rausschmeisser",w:974,h:1219,t:"Der Rausschmeißer. / Closing Time.",y:"2024",m:OW,s:"34 × 80 cm",d:1},
-  {f:"nonna-fa-la-pasta",w:974,h:1214,t:"Nonna fa la pasta",y:"2024",m:L("Perlen und Öl auf Pappe und Holz","Beads and oil on cardboard and wood"),s:"32,5 × 18 cm",d:1},
-  {f:"allergisch-gegen-campari",w:974,h:1219,t:"Allergisch gegen Campari (Selbstportrait)",y:"2023",m:OW,s:"21 × 13,5 cm",d:1}
+      {f:"n1-aperitiv",w:974,h:1219,t:"№1 – Aperitiv / Die Pyramide.",y:"2024",m:L("Öl und Graphit auf Holz","Oil and graphite on wood"),s:"32 × 66 cm",d:1},
+      {f:"nonna-fa-la-pasta",w:974,h:1214,t:"Nonna fa la pasta",y:"2024",m:L("Perlen und Öl auf Pappe und Holz","Beads and oil on cardboard and wood"),s:"32,5 × 18 cm",d:1},
+      {f:"gurrr-gurrr",w:620,h:921,t:"Gurrr gurrr, tubù tubù, Tanti baci",y:"2026",m:L("Öl auf Holz und Gesso","Oil on wood and gesso"),s:L("ca. 28 × 16 cm","approx. 28 × 16 cm")},
+      {f:"allergisch-gegen-campari",w:974,h:1219,t:"Allergisch gegen Campari (Selbstportrait)",y:"2023",m:OW,s:"21 × 13,5 cm",d:1},
+      {f:"noli-timere",w:883,h:543,t:"NOLI TIMERE NUNTIO TIBI BONUM QUOD MAGNUM GAUDIUM AFERET OMNI POPULO OPTIMA PRODUCTA OPTIMO PRETIO.",y:"2025",m:L("Öl auf Leinwand / Öl auf Holz, Rahmen mit Inschrift","Oil on canvas / oil on wood, inscribed frame"),s:null},
+      {f:"exilportrait",w:974,h:1219,t:"Exilportrait",y:"2025",m:OW,s:"30 × 42 cm"},
+      {f:"madonna-der-zwei-lungen",w:1026,h:1170,t:"Unsere Heilige Jungfrau der zwei Lungen (La nostra Santa Madonna dei Due Polmoni)",y:"2026",m:L("Zeichnung","Drawing"),s:null},
+      {f:"maria-magdalena",w:600,h:1188,t:"Maria Magdalena in Frankreich",y:"2026",m:L("Öl auf Papier, Rahmen mit Inschrift","Oil on paper, inscribed frame"),s:"37 × 14 cm"},
+      {f:"tauben",w:772,h:1030,t:"Tauben (Icona dello Spirito Santo)",y:"2026",m:null,s:null},
+      {f:"ich-tot",w:815,h:1037,t:"Ich (tot)",y:"2024",m:OW,s:"35 × 100 cm",d:1},
+      {f:"der-rausschmeisser",w:974,h:1219,t:"Der Rausschmeißer. / Closing Time.",y:"2024",m:OW,s:"34 × 80 cm",d:1},
+      {f:"n7-il-conto",w:610,h:1181,t:"N°7, il conto / die Rechnung.",y:"2024",m:OW,s:"42 × 159 cm",d:1}
 ];
 /* Rhythmus im 12er-Raster: Spalten und Versatz je Arbeit (ab 760 px) */
 const lay=[["2 / span 5","0"],["8 / span 4","20vh"],["1 / span 4","0"],["7 / span 5","10vh"],["3 / span 8","0"],["1 / span 5","0"],["8 / span 4","18vh"],["2 / span 4","0"],["7 / span 5","12vh"],["1 / span 5","0"],["8 / span 4","16vh"],["3 / span 5","0"]];
