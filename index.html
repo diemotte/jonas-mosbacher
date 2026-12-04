@@ -257,7 +257,10 @@ html.js .rv.in img{transform:none}
 <section id="vita" class="wrap band">
   <div class="sec-h"><h2><span class="de">Vita</span><span class="en">Biography</span></h2></div>
   <div class="vita">
+    <div class="vl">
     <p class="about"><span class="de">Jonas Mosbacher malt dort, wo Gastlichkeit, Ritual und Alltag sich berühren. Seine Zeit als Butler und seine katholische Prägung führen ihn zu gedeckten Tafeln, Heiligenbildern und kleinen Gesten des Dienens, gemalt in altmeisterlicher Technik, zwischen Ernst und Ironie.</span><span class="en">Jonas Mosbacher paints where hospitality, ritual and everyday life meet. His years as a butler and his Catholic upbringing lead him to laid tables, devotional images and small gestures of service, painted in an old-master technique, between earnestness and irony.</span></p>
+      <figure class="pt"><img src="img/portrait.webp" width="880" height="1100" alt="Jonas Mosbacher, Porträt" loading="lazy" decoding="async"><figcaption><span class="de">Foto: Linn</span><span class="en">Photo: Linn</span></figcaption></figure>
+    </div>
     <dl class="cv">
       <div><dt><span class="de">Geboren</span><span class="en">Born</span></dt><dd><span class="de">1996 in Lörrach</span><span class="en">1996 in Lörrach, Germany</span></dd></div>
       <div><dt><span class="de">Lebt und arbeitet</span><span class="en">Lives and works</span></dt><dd>Halle (Saale)</dd></div>
@@ -312,6 +315,7 @@ dialog::backdrop{background:transparent}
 .arrows button{font-size:20px}
 @media(min-width:760px){.lcap{grid-template-columns:minmax(0,1fr) auto}.lact{justify-content:flex-end;gap:28px}}
 .w .t,.hfig figcaption i{transition:color .45s ease}@media(hover:hover){.w button:hover+figcaption .t,.hfig:hover figcaption i{color:var(--acc)}}.w button:focus-visible+figcaption .t{color:var(--acc)}@media(prefers-reduced-motion:reduce){.w .t,.hfig figcaption i{transition:none}}
+.vl{display:grid;gap:clamp(28px,4vw,48px);align-content:start}.pt{margin:0;max-width:420px}.pt img{display:block;width:100%;height:auto;filter:grayscale(1)}.pt figcaption{margin-top:8px;font-size:12px;color:var(--mute)}
 </style>
 <dialog id="dlg" aria-labelledby="ltitle">
   <div class="veil" id="veil"></div>
