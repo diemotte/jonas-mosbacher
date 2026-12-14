@@ -282,15 +282,15 @@ footer{margin-top:clamp(96px,13vw,200px);border-top:1px solid var(--line);paddin
 <section id="kontakt" class="wrap band">
   <div class="sec-h"><h2><span class="de">Anfragen</span><span class="en">Enquiries</span></h2></div>
   <div class="ct">
-    <p class="big"><span class="de">Für Anfragen zu verfügbaren Arbeiten, Ausstellungen und Aufträgen.</span><span class="en">For enquiries about available works, exhibitions and commissions.</span></p>
+    <p class="big"><span class="de">Für Anfragen zu Arbeiten, Ausstellungen und Aufträgen.</span><span class="en">For enquiries about works, exhibitions and commissions.</span></p>
     <dl>
-      <dt><span class="de">Direkt</span><span class="en">Direct</span></dt><dd><a href="https://ig.me/m/jonasmosbacher"><span class="de">Nachricht über Instagram</span><span class="en">Message via Instagram</span></a></dd>
+      <dt><span class="de">E-Mail</span><span class="en">Email</span></dt><dd><a href="mailto:jonasimosbacher@gmail.com">jonasimosbacher@gmail.com</a></dd>
       <dt>Instagram</dt><dd><a href="https://www.instagram.com/jonasmosbacher/">@jonasmosbacher</a></dd>
     </dl>
   </div>
   <footer>
     <span>© 2026 Jonas Mosbacher</span>
-    <span><span class="de">Impressum und Datenschutz folgen</span><span class="en">Imprint and privacy notice to follow</span></span>
+    <span><a href="impressum.html"><span class="de">Impressum und Datenschutz</span><span class="en">Imprint and privacy</span></a></span>
   </footer>
 </section>
 
@@ -378,7 +378,7 @@ let lang="de";
 try{const s=localStorage.getItem("jm-lang");if(s==="de"||s==="en")lang=s}catch(e){}
 const tx=v=>v==null?"":typeof v==="string"?v:v[lang];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const meta=w=>[tx(w.y),tx(w.m),tx(w.s)].filter(Boolean).join(" · ")+(w.d?(lang==="de"?" · Detail":" · detail"):"");
+const meta=w=>[tx(w.y),tx(w.m),tx(w.s)].filter(Boolean).join(" · ")+(w.d?(lang==="de"?" · Detail":" · detail"):"")+(w.sold?(lang==="de"?" (verkauft)":" (sold)"):"");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let io=null;
 const render=()=>{
@@ -420,7 +420,7 @@ const fill=i=>{
   cur=(i+works.length)%works.length;const w=works[cur];
   limg.src=`img/${w.f}.webp`;limg.width=w.w;limg.height=w.h;limg.alt="Jonas Mosbacher, "+w.t;
   document.getElementById("ltitle").textContent=w.t;
-  document.getElementById("lmeta").textContent=meta(w);
+  document.getElementById("lmeta").textContent=meta(w);document.getElementById("lask").hidden=!!w.sold;
   document.getElementById("lcount").textContent=`${cur+1} / ${works.length}`;
 };
 const flip=(from,to,rev)=>{
@@ -474,7 +474,7 @@ document.getElementById("hero").addEventListener("click",e=>open(0,e.currentTarg
 document.getElementById("lclose").addEventListener("click",close);
 document.getElementById("lprev").addEventListener("click",()=>step(-1));
 document.getElementById("lnext").addEventListener("click",()=>step(1));
-document.getElementById("lask").addEventListener("click",async()=>{await close();document.getElementById("kontakt").scrollIntoView({behavior:reduce?"auto":"smooth"})});
+document.getElementById("lask").addEventListener("click",()=>{const t=document.getElementById("ltitle").textContent.trim();location.href="mailto:jonasimosbacher@gmail.com?subject="+encodeURIComponent((document.documentElement.lang==="en"?"Enquiry: ":"Anfrage: ")+t)});
 dlg.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 let tx0=null;
 dlg.addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});
