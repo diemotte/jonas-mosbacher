@@ -46,9 +46,21 @@ html[lang=de] .en,html[lang=en] .de{display:none}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes unveil{from{clip-path:inset(0 0 100% 0);transform:scale(1.06)}to{clip-path:inset(0);transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Wand: Fundstücke aus Jonas' Atelier, leise im Hintergrund */
+#wand{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+#wand img{position:absolute;opacity:var(--wo,.2);height:auto;user-select:none;-webkit-user-select:none}
+@media (prefers-color-scheme:dark){#wand img{--wo:.11}}
+.hero,#werke,.band{position:relative;z-index:1}
+html.wmess .rv{transform:none!important;transition:none!important}
+.hero h1.sig{line-height:0;margin:0 0 24px;width:min(85%,420px);animation:rise 1.4s .1s var(--ease) both}
+.hero h1.sig img{display:block;width:100%;height:auto}
+@media (prefers-color-scheme:dark){.hero h1.sig img{filter:invert(1) brightness(.92)}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
+<div id="wand" aria-hidden="true"></div>
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .7s var(--ease)}
@@ -102,17 +114,17 @@ html[lang=de] .en,html[lang=en] .de{display:none}
 
 .hfig figcaption{margin-top:14px;font-size:13px;color:var(--mute);animation:fade 1.2s 1s both}
 .hfig figcaption i{font:italic 400 17px var(--serif);color:var(--ink)}
-@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(40px,6vw,110px);row-gap:0;align-items:end}.hero>div:first-child{grid-column:1;grid-row:1}.hfig{grid-column:2;grid-row:1/3;align-self:end;max-width:620px;justify-self:end;width:100%}.now{grid-column:1;grid-row:2}}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(40px,6vw,110px);row-gap:0;align-items:end}.hero>div:first-child{grid-column:1;grid-row:1;align-self:start}.hfig{grid-column:2;grid-row:1/3;align-self:end;max-width:620px;justify-self:end;width:100%}.now{grid-column:1;grid-row:2;align-self:start;margin-top:clamp(48px,5vw,80px)}.hero{grid-template-rows:auto 1fr}}
 </style>
 <header class="wrap hero">
   <div>
-    <h1>Jonas<br>Mosbacher</h1>
+    <h1 class="sig"><span class="vh">Jonas Mosbacher</span><img src="img/signatur-schraeg-schwarz.webp" width="1684" height="312" alt="" fetchpriority="high"></h1>
     <p class="role"><span class="de">Malerei und Zeichnung</span><span class="en">Painting and drawing</span></p>
     <p class="bio"><span class="de">*1996 in Lörrach · lebt und arbeitet in Halle (Saale)</span><span class="en">b. 1996 in Lörrach, Germany · lives and works in Halle (Saale)</span></p>
   </div>
   <figure class="hfig" id="hero" data-i="0">
-    <div class="frame"><img src="img/n5-mich-duerstet.webp" width="1002" height="1196" alt="Jonas Mosbacher, N°5: mich dürstet., 2025" fetchpriority="high"></div>
-    <figcaption><i>N°5: mich dürstet.</i>, 2025 · <span class="de">Öl auf Holz</span><span class="en">Oil on wood</span>, 25 × 19 cm</figcaption>
+    <div class="frame"><img src="img/n5-mich-duerstet.webp" width="1072" height="1280" alt="Jonas Mosbacher, Nr. 5: Mich Dürstet., 2025" fetchpriority="high"></div>
+    <figcaption><i>Nr. 5: Mich Dürstet.</i>, 2025 · <span class="de">Öl auf Leinwand</span><span class="en">Oil on canvas</span>, 130 × 80 cm</figcaption>
   </figure>
   <dl class="now">
     <div id="cur"><dt><span class="de">Aktuell</span><span class="en">Current</span></dt><dd><div class="t">Anyway,</div><div class="p"><a href="https://www.instagram.com/p.s.center/">PS CENTER</a>, Seoul · <span class="de">mit Ian Ha · bis 11.12.2026</span><span class="en">with Ian Ha · until 11 Dec 2026</span></div></dd></div>
@@ -125,7 +137,7 @@ html[lang=de] .en,html[lang=en] .de{display:none}
 .sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-bottom:clamp(36px,6vw,88px)}
 .sec-h h2{font:400 clamp(30px,3.4vw,44px)/1.05 var(--serif);letter-spacing:-.015em;margin:0}
 .sec-h>span{color:var(--mute);font-size:13px}
-.works{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(56px,8vw,72px)}
+.works{display:grid;grid-template-columns:minmax(0,1fr);row-gap:120px}
 .w{margin:0}
 .w button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;color:inherit;text-align:left}
 .w .frame{overflow:hidden;background:color-mix(in srgb,var(--ink) 4%,var(--bg))}
@@ -148,82 +160,196 @@ html.js .rv.in img{transform:none}
 @media (prefers-reduced-motion:reduce){html.js .rv,html.js .rv .frame,html.js .rv img{opacity:1;transform:none;clip-path:none}}
 </style>
 <main id="werke" class="wrap">
-  <div class="sec-h"><h2><span class="de">Werke</span><span class="en">Works</span></h2><span>2023–2026</span></div>
+  <div class="sec-h"><h2><span class="de">Werke</span><span class="en">Works</span></h2><span>2021–2026</span></div>
   <div class="works" id="works">
-    <figure class="w rv" style="--c:2 / span 5;--o:0">
-      <button type="button" data-i="1" aria-label="Gurrr gurrr, tubù tubù, Tanti baci">
-        <div class="frame"><img src="img/gurrr-gurrr.webp" width="620" height="921" alt="Jonas Mosbacher, Gurrr gurrr, tubù tubù, Tanti baci" loading="eager" decoding="async"></div>
+    <figure class="w rv" style="--c:1 / span 5;--o:0">
+      <button type="button" data-i="1" aria-label="Augenbrauenzupferin">
+        <div class="frame" style="max-width:428px"><img src="img/augenbrauenzupferin.webp" width="372" height="431" alt="Jonas Mosbacher, Augenbrauenzupferin" loading="eager" decoding="async"></div>
       </button>
-      <figcaption><span class="t">Gurrr gurrr, tubù tubù, Tanti baci</span><span class="m">2026 · Öl auf Holz und Gesso · ca. 28 × 16 cm</span></figcaption>
+      <figcaption><span class="t">Augenbrauenzupferin</span><span class="m">2026 · Öl auf Holz · 16 × 20 cm</span></figcaption>
     </figure>
-    <figure class="w rv" style="--c:8 / span 4;--o:20vh">
-      <button type="button" data-i="2" aria-label="Tauben (Icona dello Spirito Santo)">
-        <div class="frame"><img src="img/tauben.webp" width="772" height="1030" alt="Jonas Mosbacher, Tauben (Icona dello Spirito Santo)" loading="eager" decoding="async"></div>
+    <figure class="w rv" style="--c:10 / span 3;--o:14vh">
+      <button type="button" data-i="2" aria-label="Maria Magdalena">
+        <div class="frame" style="max-width:269px"><img src="img/maria-magdalena-2026.webp" width="234" height="614" alt="Jonas Mosbacher, Maria Magdalena" loading="eager" decoding="async"></div>
       </button>
-      <figcaption><span class="t">Tauben (Icona dello Spirito Santo)</span><span class="m">2026</span></figcaption>
+      <figcaption><span class="t">Maria Magdalena</span><span class="m">2026 · Öl auf Holz · 19 × 36 cm</span></figcaption>
     </figure>
-    <figure class="w rv" style="--c:1 / span 4;--o:0">
-      <button type="button" data-i="3" aria-label="Maria Magdalena in Frankreich">
-        <div class="frame"><img src="img/maria-magdalena.webp" width="600" height="1188" alt="Jonas Mosbacher, Maria Magdalena in Frankreich" loading="eager" decoding="async"></div>
+    <figure class="w rv" style="--c:2 / span 7;--o:0">
+      <button type="button" data-i="3" aria-label="Noli Timere.">
+        <div class="frame"><img src="img/noli-timere.webp" width="1023" height="620" alt="Jonas Mosbacher, Noli Timere." loading="eager" decoding="async"></div>
       </button>
-      <figcaption><span class="t">Maria Magdalena in Frankreich</span><span class="m">2026 · Öl auf Papier, Rahmen mit Inschrift · 37 × 14 cm</span></figcaption>
+      <figcaption><span class="t">Noli Timere.</span><span class="m">2025 · Öl auf Leinwand · 175 × 110 cm</span></figcaption>
     </figure>
-    <figure class="w rv" style="--c:7 / span 5;--o:10vh">
-      <button type="button" data-i="4" aria-label="Unsere Heilige Jungfrau der zwei Lungen (La nostra Santa Madonna dei Due Polmoni)">
-        <div class="frame"><img src="img/madonna-der-zwei-lungen.webp" width="1026" height="1170" alt="Jonas Mosbacher, Unsere Heilige Jungfrau der zwei Lungen (La nostra Santa Madonna dei Due Polmoni)" loading="lazy" decoding="async"></div>
+    <figure class="w rv" style="--c:9 / span 3;--o:8vh">
+      <button type="button" data-i="4" aria-label="Maria Lactans">
+        <div class="frame" style="max-width:298px"><img src="img/maria-lactans.webp" width="259" height="683" alt="Jonas Mosbacher, Maria Lactans" loading="lazy" decoding="async"></div>
       </button>
-      <figcaption><span class="t">Unsere Heilige Jungfrau der zwei Lungen (La nostra Santa Madonna dei Due Polmoni)</span><span class="m">2026 · Zeichnung</span></figcaption>
+      <figcaption><span class="t">Maria Lactans</span><span class="m">2026 · Öl auf Holz · 37 × 15 cm</span></figcaption>
     </figure>
-    <figure class="w rv" style="--c:3 / span 8;--o:0">
-      <button type="button" data-i="5" aria-label="NOLI TIMERE NUNTIO TIBI BONUM QUOD MAGNUM GAUDIUM AFERET OMNI POPULO OPTIMA PRODUCTA OPTIMO PRETIO.">
-        <div class="frame"><img src="img/noli-timere.webp" width="883" height="543" alt="Jonas Mosbacher, NOLI TIMERE NUNTIO TIBI BONUM QUOD MAGNUM GAUDIUM AFERET OMNI POPULO OPTIMA PRODUCTA OPTIMO PRETIO." loading="lazy" decoding="async"></div>
+    <figure class="w rv" style="--c:3 / span 3;--o:0">
+      <button type="button" data-i="5" aria-label="Saint George and the Dragon">
+        <div class="frame" style="max-width:216px"><img src="img/saint-george.webp" width="188" height="570" alt="Jonas Mosbacher, Saint George and the Dragon" loading="lazy" decoding="async"></div>
       </button>
-      <figcaption><span class="t">NOLI TIMERE NUNTIO TIBI BONUM QUOD MAGNUM GAUDIUM AFERET OMNI POPULO OPTIMA PRODUCTA OPTIMO PRETIO.</span><span class="m">2025 · Öl auf Leinwand / Öl auf Holz, Rahmen mit Inschrift</span></figcaption>
+      <figcaption><span class="t">Saint George and the Dragon</span><span class="m">2026 · Öl auf Holz · 60 × 20 cm</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:7 / span 5;--o:20vh">
+      <button type="button" data-i="6" aria-label="Maria Capillatus">
+        <div class="frame" style="max-width:545px"><img src="img/maria-capillatus.webp" width="474" height="579" alt="Jonas Mosbacher, Maria Capillatus" loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t">Maria Capillatus</span><span class="m">2026 · Öl auf Holz · 25 × 30 cm</span></figcaption>
     </figure>
     <figure class="w rv" style="--c:1 / span 5;--o:0">
-      <button type="button" data-i="6" aria-label="Exilportrait">
-        <div class="frame"><img src="img/exilportrait.webp" width="974" height="1219" alt="Jonas Mosbacher, Exilportrait" loading="lazy" decoding="async"></div>
+      <button type="button" data-i="7" aria-label="Arbeit">
+        <div class="frame" style="max-width:535px"><img src="img/taube-2026.webp" width="465" height="569" alt="Jonas Mosbacher" loading="lazy" decoding="async"></div>
       </button>
-      <figcaption><span class="t">Exilportrait</span><span class="m">2025 · Öl auf Holz · 30 × 42 cm</span></figcaption>
+      <figcaption><span class="t"></span><span class="m"></span></figcaption>
     </figure>
-    <figure class="w rv" style="--c:8 / span 4;--o:18vh">
-      <button type="button" data-i="7" aria-label="N°7, il conto / die Rechnung.">
-        <div class="frame"><img src="img/n7-il-conto.webp" width="610" height="1181" alt="Jonas Mosbacher, N°7, il conto / die Rechnung." loading="lazy" decoding="async"></div>
+    <figure class="w rv" style="--c:8 / span 5;--o:14vh">
+      <button type="button" data-i="8" aria-label="Schwanenteich.">
+        <div class="frame"><img src="img/schwanenteich.webp" width="1280" height="1280" alt="Jonas Mosbacher, Schwanenteich." loading="lazy" decoding="async"></div>
       </button>
-      <figcaption><span class="t">N°7, il conto / die Rechnung.</span><span class="m">2024 · Öl auf Holz · 42 × 159 cm · Detail</span></figcaption>
+      <figcaption><span class="t">Schwanenteich.</span><span class="m">2025 · Öl auf Holz · 16 × 16 cm (verkauft)</span></figcaption>
     </figure>
     <figure class="w rv" style="--c:2 / span 4;--o:0">
-      <button type="button" data-i="8" aria-label="№1 – Aperitiv / Die Pyramide.">
-        <div class="frame"><img src="img/n1-aperitiv.webp" width="974" height="1219" alt="Jonas Mosbacher, №1 – Aperitiv / Die Pyramide." loading="lazy" decoding="async"></div>
+      <button type="button" data-i="9" aria-label="Defuzing of a bomb in an idealized mediaval landscape.">
+        <div class="frame" style="max-width:725px"><img src="img/defuzing-of-a-bomb.webp" width="630" height="1150" alt="Jonas Mosbacher, Defuzing of a bomb in an idealized mediaval landscape." loading="lazy" decoding="async"></div>
       </button>
-      <figcaption><span class="t">№1 – Aperitiv / Die Pyramide.</span><span class="m">2024 · Öl und Graphit auf Holz · 32 × 66 cm · Detail</span></figcaption>
+      <figcaption><span class="t">Defuzing of a bomb in an idealized mediaval landscape.</span><span class="m">2025 · Öl auf Holz · 32,5 × 18 cm</span></figcaption>
     </figure>
-    <figure class="w rv" style="--c:7 / span 5;--o:12vh">
-      <button type="button" data-i="9" aria-label="Ich (tot)">
-        <div class="frame"><img src="img/ich-tot.webp" width="815" height="1037" alt="Jonas Mosbacher, Ich (tot)" loading="lazy" decoding="async"></div>
+    <figure class="w rv" style="--c:7 / span 5;--o:8vh">
+      <button type="button" data-i="10" aria-label="Unsere heilige Mutter der zwei Lungen">
+        <div class="frame" style="max-width:992px"><img src="img/unsere-heilige-mutter-der-zwei-lungen.webp" width="863" height="1224" alt="Jonas Mosbacher, Unsere heilige Mutter der zwei Lungen" loading="lazy" decoding="async"></div>
       </button>
-      <figcaption><span class="t">Ich (tot)</span><span class="m">2024 · Öl auf Holz · 35 × 100 cm · Detail</span></figcaption>
+      <figcaption><span class="t">Unsere heilige Mutter der zwei Lungen</span><span class="m">2025 · Graphit auf bespanntem Holz · 30 × 42 cm</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:3 / span 4;--o:0">
+      <button type="button" data-i="11" aria-label="The Bill / il Conto">
+        <div class="frame"><img src="img/the-bill-il-conto.webp" width="994" height="2000" alt="Jonas Mosbacher, The Bill / il Conto" loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t">The Bill / il Conto</span><span class="m">2024 · Öl auf Holz · 54 × 180 cm · Detail (verkauft)</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:7 / span 4;--o:20vh">
+      <button type="button" data-i="12" aria-label="Die Heilige Jungfrau Maria Mutter Gottes, Signore Moretti il Baffo und ich erscheinen dir im Traum, um dich vor dem Selbsgebrannten zu warnen (wir kommen zu spöt).">
+        <div class="frame"><img src="img/die-heilige-jungfrau-maria.webp" width="1304" height="2000" alt="Jonas Mosbacher, Die Heilige Jungfrau Maria Mutter Gottes, Signore Moretti il Baffo und ich erscheinen dir im Traum, um dich vor dem Selbsgebrannten zu warnen (wir kommen zu spöt)." loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t">Die Heilige Jungfrau Maria Mutter Gottes, Signore Moretti il Baffo und ich erscheinen dir im Traum, um dich vor dem Selbsgebrannten zu warnen (wir kommen zu spöt).</span><span class="m">2024 · Öl auf Holz · 42 × 76 cm</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:1 / span 7;--o:0">
+      <button type="button" data-i="13" aria-label="Ich (tot).">
+        <div class="frame"><img src="img/ich-tot.webp" width="2000" height="923" alt="Jonas Mosbacher, Ich (tot)." loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t">Ich (tot).</span><span class="m">2024 · Öl auf Holz · 35 × 100 cm</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:9 / span 4;--o:14vh">
+      <button type="button" data-i="14" aria-label="Preparation / Nonna fa la Pasta.">
+        <div class="frame"><img src="img/nonna-fa-la-pasta.webp" width="1104" height="2000" alt="Jonas Mosbacher, Preparation / Nonna fa la Pasta." loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t">Preparation / Nonna fa la Pasta.</span><span class="m">2024 · Öl auf Holz · 32,5 × 18 cm (verkauft)</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:2 / span 5;--o:0">
+      <button type="button" data-i="15" aria-label="Der Rechte macht:">
+        <div class="frame"><img src="img/der-rechte-macht.webp" width="1413" height="2000" alt="Jonas Mosbacher, Der Rechte macht:" loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t">Der Rechte macht:</span><span class="m">2024 · Ölpastell und Graphit auf Holz · 30 × 42 cm</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:7 / span 5;--o:8vh">
+      <button type="button" data-i="16" aria-label="Service / Non ci sono gli spaghetti II.">
+        <div class="frame"><img src="img/non-ci-sono-gli-spaghetti-ii.webp" width="1759" height="2000" alt="Jonas Mosbacher, Service / Non ci sono gli spaghetti II." loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t">Service / Non ci sono gli spaghetti II.</span><span class="m">2024 · Öl auf Holz · 24 × 30 cm (verkauft)</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:3 / span 4;--o:0">
+      <button type="button" data-i="17" aria-label="№1 – Aperitiv / Die Pyramide.">
+        <div class="frame"><img src="img/n1-aperitiv.webp" width="1080" height="2000" alt="Jonas Mosbacher, №1 – Aperitiv / Die Pyramide." loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t">№1 – Aperitiv / Die Pyramide.</span><span class="m">2024 · Öl auf Holz · 32 × 66 cm</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:7 / span 4;--o:20vh">
+      <button type="button" data-i="18" aria-label="Closing Time / Der Rausschmeißer.">
+        <div class="frame"><img src="img/closing-time.webp" width="973" height="2000" alt="Jonas Mosbacher, Closing Time / Der Rausschmeißer." loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t">Closing Time / Der Rausschmeißer.</span><span class="m">2024 · Öl auf Holz · 34 × 71 cm (verkauft)</span></figcaption>
     </figure>
     <figure class="w rv" style="--c:1 / span 5;--o:0">
-      <button type="button" data-i="10" aria-label="Der Rausschmeißer. / Closing Time.">
-        <div class="frame"><img src="img/der-rausschmeisser.webp" width="974" height="1219" alt="Jonas Mosbacher, Der Rausschmeißer. / Closing Time." loading="lazy" decoding="async"></div>
+      <button type="button" data-i="19" aria-label="Abschied nehmen">
+        <div class="frame"><img src="img/abschied-nehmen.webp" width="1996" height="2000" alt="Jonas Mosbacher, Abschied nehmen" loading="lazy" decoding="async"></div>
       </button>
-      <figcaption><span class="t">Der Rausschmeißer. / Closing Time.</span><span class="m">2024 · Öl auf Holz · 34 × 80 cm · Detail</span></figcaption>
+      <figcaption><span class="t">Abschied nehmen</span><span class="m">2023 · Öl und Graphit auf Papier, auf Holz aufgezogen · 30 × 42 cm · Detail (verkauft)</span></figcaption>
     </figure>
-    <figure class="w rv" style="--c:8 / span 4;--o:16vh">
-      <button type="button" data-i="11" aria-label="Nonna fa la pasta">
-        <div class="frame"><img src="img/nonna-fa-la-pasta.webp" width="974" height="1214" alt="Jonas Mosbacher, Nonna fa la pasta" loading="lazy" decoding="async"></div>
+    <figure class="w rv" style="--c:9 / span 4;--o:14vh">
+      <button type="button" data-i="20" aria-label="Digestif / Selbstportrait nach 7 Campari Soda.">
+        <div class="frame"><img src="img/digestif.webp" width="1333" height="2000" alt="Jonas Mosbacher, Digestif / Selbstportrait nach 7 Campari Soda." loading="lazy" decoding="async"></div>
       </button>
-      <figcaption><span class="t">Nonna fa la pasta</span><span class="m">2024 · Öl auf Pappe und Holz · 32,5 × 18 cm · Detail</span></figcaption>
+      <figcaption><span class="t">Digestif / Selbstportrait nach 7 Campari Soda.</span><span class="m">2023 · Öl auf Holz · 21 × 13,5 cm (verkauft)</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:2 / span 4;--o:0">
+      <button type="button" data-i="21" aria-label="1000 Jahre nur Bergauf.">
+        <div class="frame"><img src="img/1000-jahre-nur-bergauf.webp" width="1116" height="2000" alt="Jonas Mosbacher, 1000 Jahre nur Bergauf." loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t">1000 Jahre nur Bergauf.</span><span class="m">2021 · Öl auf Leinen · 290 × 160 cm</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:7 / span 5;--o:8vh">
+      <button type="button" data-i="22" aria-label="Arbeit">
+        <div class="frame"><img src="img/werk-008.webp" width="1136" height="1136" alt="Jonas Mosbacher" loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t"></span><span class="m"></span></figcaption>
     </figure>
     <figure class="w rv" style="--c:3 / span 5;--o:0">
-      <button type="button" data-i="12" aria-label="Allergisch gegen Campari (Selbstportrait)">
-        <div class="frame"><img src="img/allergisch-gegen-campari.webp" width="974" height="1219" alt="Jonas Mosbacher, Allergisch gegen Campari (Selbstportrait)" loading="lazy" decoding="async"></div>
+      <button type="button" data-i="23" aria-label="Arbeit">
+        <div class="frame"><img src="img/werk-024.webp" width="1364" height="2000" alt="Jonas Mosbacher" loading="lazy" decoding="async"></div>
       </button>
-      <figcaption><span class="t">Allergisch gegen Campari (Selbstportrait)</span><span class="m">2023 · Öl auf Holz · 21 × 13,5 cm · Detail</span></figcaption>
-    </figure></div>
+      <figcaption><span class="t"></span><span class="m"></span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:7 / span 5;--o:20vh">
+      <button type="button" data-i="24" aria-label="Arbeit">
+        <div class="frame"><img src="img/werk-014.webp" width="1414" height="2000" alt="Jonas Mosbacher" loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t"></span><span class="m"></span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:1 / span 5;--o:0">
+      <button type="button" data-i="25" aria-label="Arbeit">
+        <div class="frame"><img src="img/werk-015.webp" width="1414" height="2000" alt="Jonas Mosbacher" loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t"></span><span class="m"></span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:8 / span 5;--o:14vh">
+      <button type="button" data-i="26" aria-label="Arbeit">
+        <div class="frame" style="max-width:736px"><img src="img/werk-035.webp" width="640" height="632" alt="Jonas Mosbacher" loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t"></span><span class="m"></span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:2 / span 5;--o:0">
+      <button type="button" data-i="27" aria-label="Arbeit">
+        <div class="frame"><img src="img/werk-082.webp" width="1500" height="2000" alt="Jonas Mosbacher" loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t"></span><span class="m"> (verkauft)</span></figcaption>
+    </figure>
+    <figure class="w rv" style="--c:7 / span 5;--o:8vh">
+      <button type="button" data-i="28" aria-label="Arbeit">
+        <div class="frame"><img src="img/werk-091.webp" width="1059" height="1280" alt="Jonas Mosbacher" loading="lazy" decoding="async"></div>
+      </button>
+      <figcaption><span class="t"></span><span class="m"> (verkauft)</span></figcaption>
+    </figure>
+  </div>
   <p class="note" style="margin-top:clamp(56px,8vw,120px)"><span class="de">„Detail“ heißt: Die Abbildung zeigt einen Ausschnitt des Bildes.</span><span class="en">“Detail” means the image shows a section of the work.</span></p>
 </main>
+
+<style>
+.stmt .lead{font:400 clamp(24px,2.6vw,36px)/1.32 var(--serif);margin:0 0 clamp(36px,5vw,64px);max-width:36ch;text-wrap:balance}
+.stmt .cols{columns:2 22rem;column-gap:clamp(32px,5vw,80px);max-width:1080px}
+.stmt .cols p{margin:0 0 1.1em;break-inside:avoid;font-size:15.5px;line-height:1.65;hyphens:auto;-webkit-hyphens:auto}
+.stmt .sig{margin-top:clamp(20px,3vw,36px);font:italic 400 19px var(--serif);color:var(--mute)}
+.exview{margin:0 0 clamp(48px,6vw,88px)}
+.exview img{width:100%;height:auto;display:block}
+.exview figcaption{margin-top:12px;font-size:13px;color:var(--mute)}
+.exview figcaption i{font:italic 400 17px var(--serif);color:var(--ink)}
+</style>
+<section id="statement" class="wrap band stmt">
+  <div class="sec-h"><h2>Artist Statement</h2></div>
+  <div class="de"><p class="lead">Ich bin Maler und Zeichner. In meiner künstlerischen Praxis erforsche ich den spannungsgeladenen Raum zwischen dem Alltäglichen und dem Heiligen, zwischen persönlicher Erinnerung und kollektiven Bildwelten.</p><div class="cols"><p>Mich ziehen Momente an, in denen das Banale plötzlich Bedeutung gewinnt – kleine Szenen, die sich emotional weitreichend, kulturell vieldeutig oder auf stille Weise symbolisch anfühlen. Diese Wechsel zwischen dem Gewöhnlichen und dem Sakralen bilden den Kern meiner Arbeit: Ich möchte alltäglichen Gesten den Raum und die Aufmerksamkeit gewähren, die traditionell Heiligen und Königen vorbehalten sind.</p><p>Meine Erfahrung als Butler hat ein zentrales Thema in meiner Kunst geprägt: die Gastfreundschaft. Ich betrachte sie sowohl als kulturelles Ritual und eine Form der Fürsorge, sowie als grundlegende menschliche Geste gegenüber dem Unbekannten. Sie oszilliert zwischen Altruismus und Kommodifizierung, Aufrichtigkeit und Dienstleistung. Im Kern ermöglicht sie jedoch bedeutungsvolle Begegnungen mit dem „Anderen“. In Zeiten, die von Fremdenfeindlichkeit und wachsender internationaler Isolation geprägt sind, kann der einfache Akt des Willkommens eine erhebliche Bedeutung haben.</p><p>Während ich alltägliche Szenen in den Bereich des Heiligen erhebe, interessiert es mich gleichermaßen, das Heilige auf eine menschliche Ebene herabzubringen – es zugänglich, zerbrechlich und offen für Neuinterpretationen zu machen. Die christliche Ikonografie und ihre Protagonisten bleiben zentrale Bezugspunkte, auf die ich immer wieder zurückgreife und die ich transformiere. Meine Bildsprache schöpft aus religiösen Bildwelten, der Gastronomie, familiären Ritualen, der Populärkultur und den Traditionen der klassischen Malerei. Humor, subtile Absurdität und Fragen der Identität ziehen sich durch das gesamte Werk, vor allem soll es aber einfach Spaß machen.</p><p>Für mich ist Malerei sowohl Medium als auch Handwerk: eine über Jahrhunderte gewachsene Tradition, die ich als lebendige Praxis weiterführen möchte. Durch sorgfältige Technik, Materialexperimente und eine beständige Auseinandersetzung mit der figurativen Malerei möchte ich die Tradition nicht zitieren, sondern in die Gegenwart erweitern.</p></div></div>
+  <div class="en"><p class="lead">I am a painter and graphic artist. In my artistic practice, I explore the tension-filled space between the everyday and the sacred, between personal memory and collective imagery.</p><div class="cols"><p>I am drawn to moments in which the mundane suddenly takes on meaning – small scenes that feel emotionally resonant, culturally ambiguous or subtly symbolic. These shifts between the ordinary and the sacred form the core of my work: I wish to grant everyday gestures the space and attention traditionally reserved for saints and kings.</p><p>My experience as a butler has shaped a central theme in my art: hospitality. I regard it both as a cultural ritual and a form of care, as well as a fundamental human gesture towards the unknown. It oscillates between altruism and commodification, sincerity and service. At its core, however, it facilitates meaningful encounters with the ‘other’. In times marked by xenophobia and growing international isolation, the simple act of welcoming can hold considerable significance.</p><p>Whilst I elevate everyday scenes to the realm of the sacred, I am equally interested in bringing the sacred down to a human level – making it accessible, fragile and open to new interpretations. Christian iconography and its protagonists remain central points of reference to which I repeatedly return and which I transform. My visual language draws on religious imagery, gastronomy, family rituals, popular culture and the traditions of classical painting. Humour, subtle absurdity and questions of identity run through the entire body of work, but above all, it should simply be enjoyable.</p><p>For me, painting is both a medium and a craft: a tradition that has developed over centuries, which I wish to continue as a living practice. Through meticulous technique, experimentation with materials and a constant engagement with figurative painting, I do not seek to merely reference tradition, but to extend it into the present.</p></div></div>
+  <p class="sig">Jonas Mosbacher</p>
+</section>
 
 <style>
 .band{padding-top:clamp(96px,13vw,200px)}
@@ -240,6 +366,7 @@ html.js .rv.in img{transform:none}
 </style>
 <section id="ausstellungen" class="wrap band">
   <div class="sec-h"><h2><span class="de">Ausstellungen</span><span class="en">Exhibitions</span></h2><span><span class="de">Auswahl</span><span class="en">Selected</span></span></div>
+  <figure class="exview"><img src="img/anyway-seoul-ansicht.webp" width="1280" height="853" alt="Ausstellungsansicht Anyway, PS CENTER, Seoul 2026" loading="lazy" decoding="async"><figcaption><i>Anyway,</i> · PS CENTER, Seoul, 2026 · <span class="de">Ausstellungsansicht</span><span class="en">Installation view</span></figcaption></figure>
   <div class="exh"><div><h3><span class="de">Einzel- und Duoausstellungen</span><span class="en">Solo and two-person exhibitions</span></h3><ul class="ex" id="exsolo"><li><span class="y">2026</span><span class="ti">Anyway,<small>mit Ian Ha</small></span><span class="pl">PS CENTER, Seoul, 13.11.–11.12.2026</span></li><li><span class="y">2025</span><span class="ti">Über den Dächern hängt das blaue Tuch<small>mit Simon Adam Peter</small></span><span class="pl">Galerie Kleindienst, Westside, Leipzig, 29.11.–20.12.2025</span></li><li><span class="y">2025</span><span class="ti">Miracle Pending<small>mit Séverine Henriette Meier</small></span><span class="pl">G10, 5.9.–10.10.2025</span></li><li><span class="y">2024</span><span class="ti">Früher war mehr Schatten<small>Diplomausstellung</small></span><span class="pl">Kunstraum Halle, 19.–22.6.2024</span></li></ul></div><div><h3><span class="de">Gruppenausstellungen</span><span class="en">Group exhibitions</span></h3><ul class="ex" id="exgroup"><li><span class="y">2026</span><span class="ti">R100 Projectspace</span><span class="pl">Berlin, ab 29.5.2026</span></li><li><span class="y">2025</span><span class="ti">Friends With Benefits<small>auf Einladung von Oskar Rink</small></span><span class="pl">Ruttkowski;68, Köln, 11.10.–20.12.2025</span></li><li><span class="y">2025</span><span class="ti">Dear Future<small>Alumni der Burg Giebichenstein</small></span><span class="pl">Spinnerei, Leipzig, ab 13.9.2025</span></li><li><span class="y">2025</span><span class="ti">Someone is in my House</span><span class="pl">Galerie Lætitia Gorsy, Leipzig, 12.7.–30.8.2025</span></li><li><span class="y">2025</span><span class="ti">hellwach / wide awake<small>Diplome der Kunst</small></span><span class="pl">Burg Galerie im Volkspark, Halle (Saale), 6.–23.2.2025</span></li><li><span class="y">2025</span><span class="ti">Ex Oriente Lux</span><span class="pl">Xylon Museum, Schwetzingen, 15.2.–30.3.2025</span></li><li><span class="y">2025</span><span class="ti">Rausch der Künste<small>11 Papierarbeiten</small></span><span class="pl">ehem. Möbelhaus Koesler, Lörrach, 1.2.–1.3.2025</span></li><li><span class="y">2024</span><span class="ti">Felt Cute Might Delete Later</span><span class="pl">Galerie Lætitia Gorsy, Spinnerei, Leipzig, 7.–28.12.2024</span></li><li><span class="y">2024</span><span class="ti">Feast or Fischstäbchen<small>mit Nina Hach und Michelle Sorin</small></span><span class="pl">Kunstraum Halle, 22.–24.11.2024</span></li><li><span class="y">2024</span><span class="ti">Galerie KA32</span><span class="pl">Berlin</span></li><li><span class="y">2023</span><span class="ti">Burg Galerie im Volkspark</span><span class="pl">Halle (Saale), 11.10.–12.11.2023</span></li><li><span class="y">2023</span><span class="ti">Accademia di Belle Arti</span><span class="pl">Palermo</span></li><li><span class="y">2021</span><span class="ti">Planet Hunger<small>kuratiert von Hilka Dirks</small></span><span class="pl">McLaughlin Galerie, Berlin</span></li><li><span class="y">2020</span><span class="ti">3LandGallery</span><span class="pl">Lörrach</span></li></ul></div></div>
   <p class="note" style="margin-top:18px"><span class="de">Weitere Ausstellungsbeteiligungen u. a. beim Südwestdeutschen Kunstpreis in Esslingen, im Frans Masereel Centrum (Belgien), in der Weserburg Bremen und im Konservatorium Athen.</span><span class="en">Further exhibitions include the Südwestdeutscher Kunstpreis in Esslingen, Frans Masereel Centrum (Belgium), Weserburg Bremen and the Athens Conservatoire.</span></p>
 </section>
@@ -259,7 +386,7 @@ html.js .rv.in img{transform:none}
   <div class="vita">
     <div class="vl">
     <p class="about"><span class="de">Jonas Mosbacher malt dort, wo Gastlichkeit, Ritual und Alltag sich berühren. Seine Zeit als Butler und seine katholische Prägung führen ihn zu gedeckten Tafeln, Heiligenbildern und kleinen Gesten des Dienens, gemalt in altmeisterlicher Technik, zwischen Ernst und Ironie.</span><span class="en">Jonas Mosbacher paints where hospitality, ritual and everyday life meet. His years as a butler and his Catholic upbringing lead him to laid tables, devotional images and small gestures of service, painted in an old-master technique, between earnestness and irony.</span></p>
-      <figure class="pt"><img src="img/portrait.webp" width="880" height="1100" alt="Jonas Mosbacher, Porträt" loading="lazy" decoding="async"></figure>
+      <figure class="pt"><img src="img/portrait-julian-revell.webp" width="1600" height="1061" alt="Jonas Mosbacher in seinem Atelier" loading="lazy" decoding="async"><figcaption><span class="de">Foto: Julian Revell</span><span class="en">Photo: Julian Revell</span></figcaption></figure>
     </div>
     <dl class="cv">
       <div><dt><span class="de">Geboren</span><span class="en">Born</span></dt><dd><span class="de">1996 in Lörrach</span><span class="en">1996 in Lörrach, Germany</span></dd></div>
@@ -315,7 +442,7 @@ dialog::backdrop{background:transparent}
 .arrows button{font-size:20px}
 @media(min-width:760px){.lcap{grid-template-columns:minmax(0,1fr) auto}.lact{justify-content:flex-end;gap:28px}}
 .w .t,.hfig figcaption i{transition:color .45s ease}@media(hover:hover){.w button:hover+figcaption .t,.hfig:hover figcaption i{color:var(--acc)}}.w button:focus-visible+figcaption .t{color:var(--acc)}@media(prefers-reduced-motion:reduce){.w .t,.hfig figcaption i{transition:none}}
-.vl{display:grid;gap:clamp(28px,4vw,48px);align-content:start}.pt{margin:0;max-width:420px}.pt img{display:block;width:100%;height:auto;filter:grayscale(1)}.pt figcaption{margin-top:8px;font-size:12px;color:var(--mute)}
+.vl{display:grid;gap:clamp(28px,4vw,48px);align-content:start}.pt{margin:0;max-width:720px}.pt img{display:block;width:100%;height:auto;filter:grayscale(1)}.pt figcaption{margin-top:8px;font-size:12px;color:var(--mute)}
 </style>
 <dialog id="dlg" aria-labelledby="ltitle">
   <div class="veil" id="veil"></div>
@@ -337,22 +464,42 @@ dialog::backdrop{background:transparent}
 const root=document.documentElement;root.classList.add("js");
 const L=(de,en)=>({de,en});
 const OW=L("Öl auf Holz","Oil on wood");
+const OC=L("Öl auf Leinwand","Oil on canvas");
 const works=[
-  {f:"n5-mich-duerstet",w:1002,h:1196,t:"N°5: mich dürstet.",y:"2025",m:OW,s:"25 × 19 cm"},
-      {f:"n1-aperitiv",w:974,h:1219,t:"№1 – Aperitiv / Die Pyramide.",y:"2024",m:L("Öl und Graphit auf Holz","Oil and graphite on wood"),s:"32 × 66 cm",d:1},
-      {f:"nonna-fa-la-pasta",w:974,h:1214,t:"Nonna fa la pasta",y:"2024",m:L("Öl auf Pappe und Holz","Oil on cardboard and wood"),s:"32,5 × 18 cm",d:1},
-      {f:"gurrr-gurrr",w:620,h:921,t:"Gurrr gurrr, tubù tubù, Tanti baci",y:"2026",m:L("Öl auf Holz und Gesso","Oil on wood and gesso"),s:L("ca. 28 × 16 cm","approx. 28 × 16 cm")},
-      {f:"allergisch-gegen-campari",w:974,h:1219,t:"Allergisch gegen Campari (Selbstportrait)",y:"2023",m:OW,s:"21 × 13,5 cm",d:1},
-      {f:"noli-timere",w:883,h:543,t:"NOLI TIMERE NUNTIO TIBI BONUM QUOD MAGNUM GAUDIUM AFERET OMNI POPULO OPTIMA PRODUCTA OPTIMO PRETIO.",y:"2025",m:L("Öl auf Leinwand / Öl auf Holz, Rahmen mit Inschrift","Oil on canvas / oil on wood, inscribed frame"),s:null},
-      {f:"exilportrait",w:974,h:1219,t:"Exilportrait",y:"2025",m:OW,s:"30 × 42 cm"},
-      {f:"madonna-der-zwei-lungen",w:1026,h:1170,t:"Unsere Heilige Jungfrau der zwei Lungen (La nostra Santa Madonna dei Due Polmoni)",y:"2026",m:L("Zeichnung","Drawing"),s:null},
-      {f:"maria-magdalena",w:600,h:1188,t:"Maria Magdalena in Frankreich",y:"2026",m:L("Öl auf Papier, Rahmen mit Inschrift","Oil on paper, inscribed frame"),s:"37 × 14 cm"},
-      {f:"tauben",w:772,h:1030,t:"Tauben (Icona dello Spirito Santo)",y:"2026",m:null,s:null},
-      {f:"ich-tot",w:815,h:1037,t:"Ich (tot)",y:"2024",m:OW,s:"35 × 100 cm",d:1},
-      {f:"der-rausschmeisser",w:974,h:1219,t:"Der Rausschmeißer. / Closing Time.",y:"2024",m:OW,s:"34 × 80 cm",d:1},
-      {f:"n7-il-conto",w:610,h:1181,t:"N°7, il conto / die Rechnung.",y:"2024",m:OW,s:"42 × 159 cm",d:1}
+  {f:"n5-mich-duerstet",w:1072,h:1280,t:"Nr. 5: Mich Dürstet.",y:"2025",m:L("Öl auf Leinwand","Oil on canvas"),s:"130 × 80 cm"},
+  {f:"augenbrauenzupferin",w:372,h:431,t:"Augenbrauenzupferin",y:"2026",m:OW,s:"16 × 20 cm"},
+  {f:"maria-magdalena-2026",w:234,h:614,t:"Maria Magdalena",y:"2026",m:OW,s:"19 × 36 cm"},
+  {f:"noli-timere",w:1023,h:620,t:"Noli Timere.",y:"2025",m:L("Öl auf Leinwand","Oil on canvas"),s:"175 × 110 cm"},
+  {f:"maria-lactans",w:259,h:683,t:"Maria Lactans",y:"2026",m:OW,s:"37 × 15 cm"},
+  {f:"saint-george",w:188,h:570,t:"Saint George and the Dragon",y:"2026",m:OW,s:"60 × 20 cm"},
+  {f:"maria-capillatus",w:474,h:579,t:"Maria Capillatus",y:"2026",m:OW,s:"25 × 30 cm"},
+  {f:"taube-2026",w:465,h:569,t:"",y:null,m:null,s:null},
+  {f:"schwanenteich",w:1280,h:1280,t:"Schwanenteich.",y:"2025",m:OW,s:"16 × 16 cm",sold:1},
+  {f:"defuzing-of-a-bomb",w:630,h:1150,t:"Defuzing of a bomb in an idealized mediaval landscape.",y:"2025",m:OW,s:"32,5 × 18 cm"},
+  {f:"unsere-heilige-mutter-der-zwei-lungen",w:863,h:1224,t:"Unsere heilige Mutter der zwei Lungen",y:"2025",m:L("Graphit auf bespanntem Holz","Graphite on covered wood"),s:"30 × 42 cm"},
+  {f:"the-bill-il-conto",w:994,h:2000,t:"The Bill / il Conto",y:"2024",m:OW,s:"54 × 180 cm",d:1,sold:1},
+  {f:"die-heilige-jungfrau-maria",w:1304,h:2000,t:"Die Heilige Jungfrau Maria Mutter Gottes, Signore Moretti il Baffo und ich erscheinen dir im Traum, um dich vor dem Selbsgebrannten zu warnen (wir kommen zu spöt).",y:"2024",m:OW,s:"42 × 76 cm"},
+  {f:"ich-tot",w:2000,h:923,t:"Ich (tot).",y:"2024",m:OW,s:"35 × 100 cm"},
+  {f:"nonna-fa-la-pasta",w:1104,h:2000,t:"Preparation / Nonna fa la Pasta.",y:"2024",m:OW,s:"32,5 × 18 cm",sold:1},
+  {f:"der-rechte-macht",w:1413,h:2000,t:"Der Rechte macht:",y:"2024",m:L("Ölpastell und Graphit auf Holz","Oil pastel and graphite on wood"),s:"30 × 42 cm"},
+  {f:"non-ci-sono-gli-spaghetti-ii",w:1759,h:2000,t:"Service / Non ci sono gli spaghetti II.",y:"2024",m:OW,s:"24 × 30 cm",sold:1},
+  {f:"n1-aperitiv",w:1080,h:2000,t:"№1 – Aperitiv / Die Pyramide.",y:"2024",m:OW,s:"32 × 66 cm"},
+  {f:"closing-time",w:973,h:2000,t:"Closing Time / Der Rausschmeißer.",y:"2024",m:OW,s:"34 × 71 cm",sold:1},
+  {f:"abschied-nehmen",w:1996,h:2000,t:"Abschied nehmen",y:"2023",m:L("Öl und Graphit auf Papier, auf Holz aufgezogen","Oil and graphite on paper, mounted on wood"),s:"30 × 42 cm",d:1,sold:1},
+  {f:"digestif",w:1333,h:2000,t:"Digestif / Selbstportrait nach 7 Campari Soda.",y:"2023",m:OW,s:"21 × 13,5 cm",sold:1},
+  {f:"1000-jahre-nur-bergauf",w:1116,h:2000,t:"1000 Jahre nur Bergauf.",y:"2021",m:L("Öl auf Leinen","Oil on linen"),s:"290 × 160 cm"},
+  {f:"werk-008",w:1136,h:1136,t:"",y:null,m:null,s:null},
+  {f:"werk-024",w:1364,h:2000,t:"",y:null,m:null,s:null},
+  {f:"werk-014",w:1414,h:2000,t:"",y:null,m:null,s:null},
+  {f:"werk-015",w:1414,h:2000,t:"",y:null,m:null,s:null},
+  {f:"werk-035",w:640,h:632,t:"",y:null,m:null,s:null},
+  {f:"werk-082",w:1500,h:2000,t:"",y:null,m:null,s:null,sold:1},
+  {f:"werk-091",w:1059,h:1280,t:"",y:null,m:null,s:null,sold:1}
 ];
 /* Rhythmus im 12er-Raster: Spalten und Versatz je Arbeit (ab 760 px) */
+/* Spalten nach Format: schmale Hochformate kleiner, Querformate breiter; abwechselnd links/rechts */
+const pos=(w,i)=>{const r=w.h/w.w,sp=r>2.2?3:r>1.5?4:r>0.85?5:7,k=i-1,right=k%2===1,v=[0,1,2][Math.floor(k/2)%3];
+  const c=right?Math.max(13-sp-v,7):1+v;return[c+" / span "+sp,right?["14vh","8vh","20vh"][Math.floor(k/2)%3]:"0"]};
 const lay=[["2 / span 5","0"],["8 / span 4","20vh"],["1 / span 4","0"],["7 / span 5","10vh"],["3 / span 8","0"],["1 / span 5","0"],["8 / span 4","18vh"],["2 / span 4","0"],["7 / span 5","12vh"],["1 / span 5","0"],["8 / span 4","16vh"],["3 / span 5","0"]];
 const shows=[
   {solo:1,y:"2026",t:"Anyway,",n:L("mit Ian Ha","with Ian Ha"),p:L("PS CENTER, Seoul, 13.11.–11.12.2026","PS CENTER, Seoul, 13 Nov – 11 Dec 2026")},
@@ -384,9 +531,9 @@ let io=null;
 const render=()=>{
   root.lang=lang;
   document.getElementById("works").innerHTML=works.map((w,i)=>i===0?"":`
-    <figure class="w rv" style="--c:${lay[(i-1)%lay.length][0]};--o:${lay[(i-1)%lay.length][1]}">
-      <button type="button" data-i="${i}" aria-label="${esc(w.t)}">
-        <div class="frame"><img src="img/${w.f}.webp" width="${w.w}" height="${w.h}" alt="Jonas Mosbacher, ${esc(w.t)}" loading="${i<4?"eager":"lazy"}" decoding="async"></div>
+    <figure class="w rv" style="--c:${pos(w,i)[0]};--o:${pos(w,i)[1]}">
+      <button type="button" data-i="${i}" aria-label="${esc(w.t||(lang==="de"?"Arbeit":"Work"))}">
+        <div class="frame"${w.w<900?` style="max-width:${Math.round(w.w*1.15)}px"`:""}><img src="img/${w.f}.webp" width="${w.w}" height="${w.h}" alt="Jonas Mosbacher${w.t?", "+esc(w.t):""}" loading="${i<4?"eager":"lazy"}" decoding="async"></div>
       </button>
       <figcaption><span class="t">${esc(w.t)}</span><span class="m">${esc(meta(w))}</span></figcaption>
     </figure>`).join("");
@@ -474,12 +621,61 @@ document.getElementById("hero").addEventListener("click",e=>open(0,e.currentTarg
 document.getElementById("lclose").addEventListener("click",close);
 document.getElementById("lprev").addEventListener("click",()=>step(-1));
 document.getElementById("lnext").addEventListener("click",()=>step(1));
-document.getElementById("lask").addEventListener("click",()=>{const t=document.getElementById("ltitle").textContent.trim();location.href="mailto:jonasimosbacher@gmail.com?subject="+encodeURIComponent((document.documentElement.lang==="en"?"Enquiry: ":"Anfrage: ")+t)});
+document.getElementById("lask").addEventListener("click",()=>{const t=document.getElementById("ltitle").textContent.trim();location.href="mailto:jonasimosbacher@gmail.com?subject="+encodeURIComponent((document.documentElement.lang==="en"?"Enquiry":"Anfrage")+(t?": "+t:(document.documentElement.lang==="en"?" about a work ("+works[cur].f+")":" zu einer Arbeit ("+works[cur].f+")")))});
 dlg.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 let tx0=null;
 dlg.addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});
 dlg.addEventListener("touchend",e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)step(dx<0?1:-1);tx0=null});
 }
+</script>
+<script>
+/* Wand: Fundstücke nur im freien Weiß ab „Werke“, ausgerichtet an den Werken, nie überlappend.
+   Feste Anordnung (Zufall mit festem Startwert). */
+(()=>{const W=[["bonbon_fatima",280,108,86],["carlo_acutis",196,280,84],["chi_rho",163,280,78],["dose_vogel",162,280,96],["engel",214,280,98],["feder",70,280,96],["garnele",232,280,72],["granate",280,262,80],["hochzeit",280,188,92],["huhn_stern",167,280,84],["kommunion_eltern",194,280,92],["kommunion_grosseltern",222,280,92],["lesende",175,280,92],["merkur",175,280,60],["muenze",277,280,42],["perlenbild",222,280,66],["pferd",191,280,92],["raucher",199,280,92],["salz",147,280,54],["schuelerausweis",165,280,82],["schwemme_pelikan",280,270,78],["someone_house",221,280,112],["sportballs",166,280,62],["sw_foto",190,280,92],["tablett",280,278,104],["tabletten",118,280,74],["taube_karte",196,280,76],["tischfoto",280,201,92],["topf_glas",280,136,86],["topflappen",175,280,96],["vaticano",229,280,74],["wernesgruener",280,277,78],["zoll",154,280,70]],box=document.getElementById("wand"),de=document.documentElement;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hit=(a,b,m=0)=>a.x<b.x+b.w+m&&b.x<a.x+a.w+m&&a.y<b.y+b.h+m&&b.y<a.y+a.h+m;
+let sig="";
+function obstacles(root){const R=[],sy=scrollY,sx=scrollX,add=r=>{if(r.width>1&&r.height>1)R.push({x:r.left+sx,y:r.top+sy,w:r.width,h:r.height})};
+ root.querySelectorAll("figure,img,button,h1,h2,h3,h4,p,li,dt,dd,dl,hr,ul,ol,table,form,input,textarea,a,small,.sec-h").forEach(e=>{if(e.closest("dialog")||(e.tagName==="IMG"&&e.closest(".frame")))return;add(e.getBoundingClientRect())});
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.data.trim()&&!n.parentElement.closest("dialog,script,style")?1:2});
+ const rg=document.createRange();let n;while(n=tw.nextNode()){rg.selectNodeContents(n);for(const r of rg.getClientRects())add(r)}
+ return R}
+function hang(){const start=document.getElementById("werke");if(!start)return;de.classList.add("wmess");
+ const vw=de.clientWidth,H=de.scrollHeight,y0=start.getBoundingClientRect().top+scrollY;
+ const roots=[start,...document.querySelectorAll(".band")],O=roots.flatMap(obstacles);
+ const endSel=de.dataset.wandEnd||"#statement",yEnd=endSel&&document.querySelector(endSel)?document.querySelector(endSel).getBoundingClientRect().bottom+scrollY:H;
+ const ns=endSel+"|"+vw+"|"+H+"|"+O.length+"|"+Math.round(O.reduce((a,o)=>a+o.y+o.x,0));if(ns===sig){de.classList.remove("wmess");return}sig=ns;
+ const small=vw<700,k=small?.58:.85,M=small?16:40,pad=small?8:24,D=small?230:215,r=rng(1996),P=[];
+ /* gleichmäßige Streuung (Poisson-Scheibe): jeder Punkt hat zu seinen Nachbarn etwa denselben Abstand D */
+ let deck=[],last=null;
+ const draw=()=>{if(!deck.length){deck=W.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}if(deck[deck.length-1]===last)deck.unshift(deck.pop())}return last=deck.pop()};
+ const X0=pad,X1=vw-pad,Y0=y0+20,Y1=Math.min(H,yEnd)-60,cs=D/Math.SQRT2,gw=Math.ceil((X1-X0)/cs),gh=Math.ceil((Y1-Y0)/cs),grid=new Array(gw*gh).fill(-1),pts=[],act=[];
+ const gi=(x,y)=>Math.floor((x-X0)/cs)+Math.floor((y-Y0)/cs)*gw;
+ const far=(x,y)=>{const gx=Math.floor((x-X0)/cs),gy=Math.floor((y-Y0)/cs);for(let yy=Math.max(0,gy-2);yy<=Math.min(gh-1,gy+2);yy++)for(let xx=Math.max(0,gx-2);xx<=Math.min(gw-1,gx+2);xx++){const q=grid[xx+yy*gw];if(q>=0){const dx=pts[q][0]-x,dy=pts[q][1]-y;if(dx*dx+dy*dy<D*D)return false}}return true};
+ const addp=(x,y)=>{pts.push([x,y]);grid[gi(x,y)]=pts.length-1;act.push(pts.length-1)};
+ addp(X0+r()*(X1-X0),Y0+r()*Math.min(D,Y1-Y0));
+ while(act.length){const ai=Math.floor(r()*act.length),[px,py]=pts[act[ai]];let found=false;
+  for(let t=0;t<24;t++){const a=r()*Math.PI*2,d=D*(1+r());const x=px+Math.cos(a)*d,y=py+Math.sin(a)*d;
+   if(x<X0||x>=X1||y<Y0||y>=Y1||!far(x,y))continue;addp(x,y);found=true;break}
+  if(!found)act.splice(ai,1)}
+ /* Handy: die Werke füllen die Breite – dort hängt in jeder zweiten Lücke zwischen zwei Werken genau ein Objekt, abwechselnd links, Mitte, rechts */
+ if(small){pts.length=0;const ws=[...start.querySelectorAll("figure.w")].map(e=>{const q=e.getBoundingClientRect();return[q.top+scrollY,q.bottom+scrollY]});
+  for(let i=0,m=0;i<ws.length-1;i++){const g0=ws[i][1],g1=ws[i+1][0];if(g1-g0<60)continue;
+   const xs=[vw*.22,vw*.5,vw*.78];pts.push([xs[m++%3],(g0+g1)/2])}}
+ de.classList.remove("wmess");
+ /* an jedem Punkt ein Objekt aufhängen, wenn es dort ins freie Weiß passt */
+ for(const [cx,cy] of pts){const [n,iw,ih,sz]=draw(),sc=sz*k*(.94+r()*.12),w=iw>=ih?sc:sc*iw/ih,h=w*ih/iw;
+  const c={x:Math.round(cx-w/2),y:Math.round(cy-h/2),w,h,n};
+  if(c.x<pad||c.x+w>vw-pad||c.y<y0+8||c.y+h>Math.min(H,yEnd)-40||O.some(o=>hit(c,o,M))){deck.push(last);continue}
+  P.push(c)}
+ box.style.top="0px";box.style.height=H+"px";const f=document.createDocumentFragment();
+ for(const c of P){const im=new Image();im.src="img/wand/"+c.n+".webp";im.alt="";im.loading="lazy";im.decoding="async";
+  im.style.cssText="left:"+c.x+"px;top:"+c.y+"px;width:"+Math.round(c.w)+"px";f.appendChild(im)}
+ box.replaceChildren(f)}
+let t;const later=()=>{clearTimeout(t);t=setTimeout(hang,300)};
+addEventListener("load",later);addEventListener("resize",later);
+if(document.fonts)document.fonts.ready.then(later);
+if(window.ResizeObserver)new ResizeObserver(later).observe(document.body);})();
 </script>
 </body>
 </html>
