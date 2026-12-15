@@ -104,7 +104,7 @@ html.sigani .st{stroke-dasharray:1 1;stroke-dashoffset:1}
 html.sigani.sigo .st{animation:sigdraw var(--du) cubic-bezier(.35,.05,.65,.95) var(--t0) forwards}
 @keyframes sigdraw{to{stroke-dashoffset:0}}
 </style>
-<script>(()=>{let seen=false;try{seen=!!sessionStorage.getItem("jm_sig");sessionStorage.setItem("jm_sig","1")}catch(e){}let rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}if(!seen&&!rm)document.documentElement.classList.add("sigani")})()</script>
+<script>(()=>{let seen=false;let rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}if(!seen&&!rm)document.documentElement.classList.add("sigani")})()</script>
 </head>
 <body>
 <div id="wand" aria-hidden="true"></div>
