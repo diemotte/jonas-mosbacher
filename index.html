@@ -207,6 +207,16 @@ html.js .rv.in .frame{clip-path:inset(0)}
 html.js .rv.in img{transform:none}
 
 @media (prefers-reduced-motion:reduce){html.js .rv,html.js .rv .frame,html.js .rv img{opacity:1;transform:none;clip-path:none}}
+
+/* v26: dezenter Pfeil zum nächsten Werk (nur Laptop/Desktop) */
+#works .w figcaption .nx,#works .grp-cap{display:none}
+@media(min-width:900px) and (hover:hover){
+  #works .w figcaption .nx,#works .grp-cap .nx{display:inline-flex;grid-column:auto;grid-row:auto;justify-self:start;align-items:center;justify-content:center;width:28px;height:28px;margin:16px 0 0 -8px;padding:0;border:0;background:none;color:var(--mute);opacity:.5;cursor:pointer;transition:opacity .3s,transform .3s var(--ease)}
+  #works .w figcaption .nx:hover,#works .w figcaption .nx:focus-visible,#works .grp-cap .nx:hover,#works .grp-cap .nx:focus-visible{opacity:1;transform:translateY(3px)}
+  #works .nx svg{width:11px;height:18px;display:block}
+  #works .grp-cap{display:block;grid-column:1;grid-row:1;align-self:end}
+  #works .grp-cap .nx{margin:0 0 0 -8px}
+}
 </style>
 <main id="werke" class="wrap">
   <div class="sec-h"><h2><span class="de">Werke</span><span class="en">Works</span></h2><span>2021–2026</span></div>
@@ -604,13 +614,52 @@ const render=()=>{
 render();
 {const c=document.getElementById("cur");const d=new Date();if(c&&(d.getFullYear()>2026||(d.getFullYear()===2026&&(d.getMonth()>11||(d.getMonth()===11&&d.getDate()>11))))){c.querySelector("dt").textContent="2026"}}
 
+
+/* v26: zum nächsten Werk – Pfeil in den Werkangaben, dazu Pfeiltasten und Leertaste (nur im Werkbereich) */
+const NX_SVG='<svg viewBox="0 0 11 18" aria-hidden="true"><path d="M5.5 1v15.5M1 12l4.5 4.5L10 12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const nxStops=()=>[...document.querySelectorAll("#works > .w, #works > .grp")];
+const nxY=el=>{const r=el.getBoundingClientRect();return Math.max(0,r.top+scrollY-Math.max(40,(innerHeight-r.height)/2))};
+const nxGo=y=>scrollTo({top:y,behavior:reduce?"auto":"smooth"});
+const nxAfter=()=>document.getElementById("statement");
+function nxStep(dir){
+  const st=nxStops();if(!st.length)return false;
+  const ys=st.map(nxY),y=scrollY,eps=8;
+  if(dir>0){const i=ys.findIndex(v=>v>y+eps);if(i>=0){nxGo(ys[i]);return true}const a=nxAfter();if(a){nxGo(a.getBoundingClientRect().top+scrollY-40);return true}return false}
+  for(let i=ys.length-1;i>=0;i--)if(ys[i]<y-eps){nxGo(ys[i]);return true}
+  const w=document.getElementById("werke");nxGo(w?w.getBoundingClientRect().top+scrollY-80:0);return true;
+}
+function addNext(){
+  document.querySelectorAll("#works .nx,#works .grp-cap").forEach(e=>e.remove());
+  const lbl='<span class="vh"><span class="de">Nächstes Werk</span><span class="en">Next work</span></span>';
+  nxStops().forEach((el,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="nx";b.innerHTML=NX_SVG+lbl;
+    b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const st=nxStops();const n=st[st.indexOf(el)+1];if(n)nxGo(nxY(n));else{const a=nxAfter();if(a)nxGo(a.getBoundingClientRect().top+scrollY-40)}});
+    if(el.classList.contains("grp")){const c=document.createElement("div");c.className="grp-cap";c.appendChild(b);el.prepend(c)}
+    else{const fc=el.querySelector(":scope > figcaption");if(fc)fc.appendChild(b)}
+  });
+}
+addNext();
+addEventListener("keydown",e=>{
+  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(dlg.open)return;
+  const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+  let dir=0;
+  if(e.key==="ArrowDown"||e.key==="PageDown"||(e.key===" "&&!e.shiftKey))dir=1;
+  else if(e.key==="ArrowUp"||e.key==="PageUp"||(e.key===" "&&e.shiftKey))dir=-1;
+  if(!dir)return;
+  const w=document.getElementById("works");if(!w)return;
+  const r=w.getBoundingClientRect(),mid=innerHeight/2;
+  if(r.top>mid||r.bottom<mid)return;
+  if(t&&t.tagName==="BUTTON"&&e.key===" "&&!t.classList.contains("nx"))return;
+  if(nxStep(dir))e.preventDefault();
+});
 /* Kopfzeile: beim Runterscrollen ausblenden, beim Hochscrollen zeigen */
 const top=document.getElementById("top");let lastY=scrollY;
 addEventListener("scroll",()=>{const y=scrollY;top.classList.toggle("hide",y>lastY&&y>240);lastY=y},{passive:true});
 
 document.getElementById("lang").addEventListener("click",()=>{
   lang=lang==="de"?"en":"de";try{localStorage.setItem("jm-lang",lang)}catch(e){}
-  render();if(dlg.open)fill(cur);
+  render();addNext();if(dlg.open)fill(cur);
 });
 
 /* Großansicht: das Bild gleitet aus dem Raster in die Bühne und zurück */
